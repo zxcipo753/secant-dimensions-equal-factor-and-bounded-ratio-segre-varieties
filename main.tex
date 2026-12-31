@@ -1,0 +1,2147 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{linkink}{RGB}{28,43,59}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink]{hyperref}
+\hypersetup{pdftitle={Secant Dimensions of Equal-Factor and Bounded-Ratio Complex Segre Varieties},
+  pdfauthor={Peiwei Wu and Qian Peng}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\im}{im}
+
+\title{Secant Dimensions of Equal-Factor and Bounded-Ratio Complex Segre Varieties}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 6.4 of Abo, Ottaviani and Peterson by determining
+the dimension of every secant variety of the complex Segre product
+$(\PP^{a-1})^{\times t}$ for $t\ge3$ and $a\ge2$.
+The only defects occur for three factors of vector dimension three at
+order four and four binary factors at order three. Both defects are one.
+We also determine all secant dimensions for the formats $(a,a,a+1)$
+and $(3,b,d)$ with $3\le b\le d\le b+2$.
+For any number of factors at least three and any integer $L\ge2$,
+all orders have the expected dimension if the largest vector dimension
+is at most $L$ times the smallest and the latter is at least
+$1000(L+2)^2$. For $L=2$ the threshold drops to $25$.
+The proof moves tangent spaces between summands of one factor and
+uses singular multilinear forms to detect relations that survive the
+motion. Cyclic orbits supply exact minors in small dimensions.
+The unequal-dimension classification in Question 6.6 remains open.
+For $(3,2g,3g)$ with $g\ge10$, the number of extra points coupling
+different coordinate pairs grows linearly with $g$, beyond the reach
+of our single-point calculation.
+\end{abstract}
+
+\section{The dimension problem}\label{sec:intro}
+
+In a sum of $124$ decomposable tensors of format $(19,19,19)$, the
+parameters have $124\cdot55=6820$ independent directions before
+addition, and the ambient vector space has dimension $6859$.
+Can one recover all $6820$ directions in the differential of the sum?
+At $125$ points the question changes. Now the differential must span
+the ambient space, with only $16$ directions to spare. A decomposition
+of the last factor into coordinate lines makes both questions harder.
+Indeed each line receives one direction from each point by variation
+of the last vector. A point assigned to that line contributes another
+$36$ directions from the first two factors. Thus at order $124$ each
+line can accommodate at most $\floor{(19^2-124)/36}=6$ assigned points
+without a dependence, or $114$ points in all. At order $125$ each
+line needs at least $\ceil{(19^2-125)/36}=7$ assigned points to span,
+or $133$ in all. We will see how motion between summands can recover
+dimensions lost to this rounding.
+
+Throughout, a format $\mathbf a=(a_1,\ldots,a_t)$ records \emph{vector}
+dimensions, $t\ge3$ and $a_i\ge2$. We work over $\CC$. For the Segre
+embedding $Z=\prod_i\PP^{a_i-1}\subset\PP^{N-1}$, let $\sigma_s(Z)$
+be the closure of the union of the spans of $s$ points of $Z$. Write
+\[
+ N=\prod_i a_i,\qquad e=1+\sum_i(a_i-1),\qquad
+ R(s)=1+\dim\sigma_s(Z),\qquad E(s)=\min\{se,N\}.
+\]
+The defect at order $s$ is $E(s)-R(s)$. We call a format nondefective
+if the defect vanishes for every integer $s\ge1$.
+
+Abo, Ottaviani and Peterson \cite[pp.~23--28, Questions 6.4 and 6.6]{AOP}
+ask whether two exceptions exhaust the defective equal products,
+and whether four classes suffice for arbitrary products.
+The numbering of their results refers to the arXiv text of \cite{AOP}.
+For equal factors, put $r=\floor{a^t/(t(a-1)+1)}$ and let $r_0$
+be the largest multiple of $a$ at most $r$. Their Theorem~5.2 gives
+independence through $r_0$ and filling from $r_0+a$ on. In the opening
+$(19,19,19)$ cube these are precisely the bounds obtained by the
+coordinate count, although for other formats such as $(4,4,4,4)$ a
+coordinate allocation can already improve on Theorem~5.2 (as
+Section~\ref{sec:many} allows). The main issue is the interval between
+the two bounds.
+
+Substantial parts of the equal-factor question and nearby ranges have
+prior answers. Lickteig \cite[Theorem~4.4]{Lickteig} proves the expected
+dimension at every order for $(a,a,a)$ with $a\ne3$; his Corollary~4.5
+gives the resulting generic rank. Catalisano, Geramita and Gimigliano
+\cite[Theorem~4.1]{CGG} settle all products of projective lines.
+Aladpoosh and Haghighi \cite{AH11} translate the equal-factor problem to
+a Hilbert function while leaving up to $a-1$ critical orders in
+projective dimension $a-1$, and Gesmundo \cite{Gesmundo13} establishes a
+general asymptotic range together with fourth powers for $a\le11$ aside
+from two remaining orders. In companion work on multipartite separable
+states \cite{PW354} (version~1.1.0), complexification of the doubled
+Segre dimension formula determines the projective secant dimension at
+every order for every format of at least four factors in which each
+dimension occurs with even multiplicity; this already covers every equal
+power $(\PP^{a-1})^{\times t}$ with even $t\ge4$, the doubled cases of
+parts~\ref{part:ratio}--\ref{part:largest} below, and $(2,2,b,b)$.
+The proofs in the present paper are independent of \cite{PW354}: on
+equal factors the new contribution is the uniform completion for all odd
+$t\ge5$ and $a\ge3$ (closing Question~6.4 across every $t\ge3$ and
+$a\ge2$), alongside the general unequal-factor ranges in
+Theorem~\ref{thm:main}.
+
+For arbitrary factors, the invariant secant bound of Blomenhofer
+and Casarotti \cite[Theorem~4.8]{BC} gives, in this multidegree,
+nondefectivity for $s\le N/e-e$ and an upper bound $N/e+e$ on the
+generic complex rank (the least filling order). Friedland
+\cite[Sections~3 and~5]{Friedland12} separates generic complex rank from
+the lower Jacobian problem for three-factor tensors. Even an exact value
+for the generic complex rank leaves a separate independence question at
+the preceding order when the critical quotient is nonintegral, as
+$(3,4,4)$ illustrates below. For three-slice nonsquare formats, earlier
+public Lean~4 formalizations by mattdorman in the Left to Solve archive
+establish the generic complex rank $\ceil{3b/2}$ for $(3,b,b+1)$ with
+$b\ge3$ \cite{LTS13485}---which is perfect for even $b$ and therefore
+gives every order in that parity---and the filling order
+$\floor{(3b+3)/2}$ for $(3,b,b+2)$ with $b\ge4$ \cite{LTS110046}, from
+which the even-$b$ lower order also follows by
+\cite[Proposition~3.11(i)]{AOP}. Our Sections~\ref{sec:squares}
+and~\ref{sec:pairs} give direct, self-contained analytic proofs without
+using those formalizations as premises and settle the odd-$b$ lower
+orders as well as the full all-order classification for $(3,b,d)$ with
+$3\le b\le d\le b+2$. For odd square slices $(3,2j+1,2j+1)$, Strassen
+\cite[Theorem~4.6]{Strassen} already established that the critical secant
+is a hypersurface. Yet another question is uniqueness of the
+decomposition: Chiantini, Ottaviani and Vannieuwenhoven use tangent
+spaces and Hessians in a test for subgeneric identifiability in the
+finite range $N\le15{,}000$ \cite[Theorem~1.1]{COV14} (giving
+lower-order independence within that bound, without a uniform critical
+filling argument) and give criteria for specific decompositions in
+\cite{COV17}. Here the Hessian measures how freely the points of tangency
+can move while preserving a linear relation.
+
+\subsection{The results}
+
+For the statement about a large last factor, denote its dimension by
+$d$ and set $P=\prod_{i<t}a_i$, $h=\sum_{i<t}(a_i-1)$ and $c=P-h$.
+Factors may be permuted freely.
+
+\begin{mainthm}\label{thm:main}
+The following assertions hold for every order $s\ge1$.
+\begin{enumerate}
+\item\label{part:equal}
+For $(\PP^{a-1})^{\times t}$, $t\ge3$, $a\ge2$, the only defective
+cases are $(3,3,3)$ at $s=4$ and $(2,2,2,2)$ at $s=3$, both of
+defect one.
+\item\label{part:near}
+Every $(a,a,a+1)$ with $a\ge2$ is nondefective.
+For $(3,b,d)$ with $3\le b\le d\le b+2$, the only defects are those
+in the last two rows of Table~\ref{tab:exceptions}.
+\item\label{part:ratio}
+Let $a=\min_i a_i$. The format is nondefective if $\max_i a_i\le2a$
+and $a\ge25$. More generally it is nondefective if, for an integer
+$L\ge2$,
+\[
+             \max_i a_i\le La,\qquad a\ge1000(L+2)^2 .
+\]
+\item\label{part:largest}
+Suppose all dimensions are at least three, and write $a\le b\le d$
+for the three largest. Either of the conditions
+\[
+ \bigl(a\ge200,\ d-b\le a-64\bigr)
+ \qquad\text{or}\qquad
+ \bigl(a\ge72,\ d\le2a\bigr)
+\]
+implies nondefectivity. In either case, if $a\ge200$, adjoining any
+number of binary factors greater than or equal to two preserves the
+conclusion.
+\item\label{part:known}
+For $d$ largest and $d\ge c$, the dimension is given by
+\eqref{eq:large}. The three families in Table~\ref{tab:exceptions}
+have exactly the defects indicated there and zero defect at other orders.
+\end{enumerate}
+\end{mainthm}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Format & Parameter & Order & Defect \\
+\midrule
+$(2,2,b,b)$ & $b\ge2$ & $2b-1$ & $1$ \\
+$(3,4,4)$ & & $5$ & $1$ \\
+$(3,2j+1,2j+1)$ & $j\ge1$ & $3j+1$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{The balanced exceptions in the ranges under consideration.}
+\label{tab:exceptions}
+\end{table}
+
+Part~\ref{part:equal} answers Question~6.4 in full (giving a direct
+proof across all equal powers and supplying the uniform completion for
+odd $t\ge5$, $a\ge3$, complementing the classical cubes, binary products,
+and the even-$t$ doubled-format coverage of \cite{PW354}). For a real ratio bound
+$L\ge2$, part~\ref{part:ratio} applies with $\ceil{L}$ in the
+threshold. The bound on $d-b$ in part~\ref{part:largest} permits
+$b/a$ to be arbitrarily large.
+Nevertheless Question~6.6, the full unequal-dimension classification,
+remains open. In particular, our proofs leave the family $(3,2g,3g)$,
+$g\ge10$, uncovered. There the reduction to pairs of coordinates in
+the middle factor introduces a number of additional points growing
+linearly with $g$. Each of them couples the equations on different
+pairs.
+
+For three factors the main argument studies a bilinear form through
+general product points that is singular at some of them. Its matrix
+rank bounds how many singularities can persist when the points move.
+We use this twice, first within a summand of the last factor and then
+between two summands. For more factors the first nonzero derivative
+can have higher order. A scalar version of the argument then gives an
+induction on $t$. These proofs occupy Sections~\ref{sec:transfer}--\ref{sec:many}.
+Section~\ref{sec:cyclic} gives the finite calculations, including the
+two ranks in the opening example. Three slices require a different
+argument. Sections~\ref{sec:squares} and~\ref{sec:pairs} reduce them to
+border terms of matrices and to dependencies among points on conics.
+
+\subsection{Tangent spaces and the large-factor range}\label{sub:quotient}
+
+Write $Z=Y\times\PP(D)$ in its Segre embedding, where $Y\subset\PP(U)$
+is the product of the other factors, $\dim U=P$, $\dim Y=h$ and
+$\dim D=d$. This notation also applies when the distinguished factor
+is smaller than some of the others. For general representatives $y_i$
+on the affine cone over $Y$, write $T_i$ for its affine tangent space at
+$y_i$. The differential of addition of the $s$ products $y_i\otimes z_i$
+has image
+\[
+                   \sum_{i=1}^s(T_i\otimes z_i+y_i\otimes D).
+\]
+Its generic rank is $R(s)$ by generic smoothness in characteristic zero,
+equivalently by Terracini's lemma. A basis starting with the vector of
+the point in each factor gives the radial column and the changes in
+one coordinate at a time. Thus each summand has dimension $h+d=e$.
+A nonzero minor at any specialization bounds the generic rank from
+below. Finitely many open rank conditions on an irreducible parameter
+space may be tested at different specializations.
+
+Independence passes to subsets and spanning persists upon adding
+points. It therefore suffices for nondefectivity to establish the
+expected ranks at
+\begin{equation}\label{eq:critical}
+             s_-=\floor{\frac{Pd}{h+d}},\qquad
+             s_+=\ceil{\frac{Pd}{h+d}} .
+\end{equation}
+When $s\le P$, let $X=\langle y_1,\ldots,y_s\rangle$, $W=U/X$,
+$w=P-s$ and $S_i=(T_i+X)/X$. Product vectors span $U$, so general
+ones are independent up to capacity. Starting with $T_i$ and adding
+the other $s-1$ vectors also gives $\dim S_i=\min(w,h)$.
+The directions in the last factor account for $X\otimes D$, leaving
+\begin{equation}\label{eq:quot}
+               R(s)=sd+\dim\sum_{i=1}^s S_i\otimes z_i .
+\end{equation}
+The sum on the right is direct when $s\le d$, and $S_i=W$ when
+$s\ge c$. For $s\ge P$ the last-factor directions alone suffice.
+It follows that for $d\ge c$,
+\begin{equation}\label{eq:large}
+ R(s)=
+ \begin{cases}
+ s(h+d) & s\le c,\\
+ s(P+d-s) & c\le s\le\min(P,d),\\
+ Pd & s\ge\min(P,d).
+ \end{cases}
+\end{equation}
+The middle expression is strictly below $E(s)$ exactly when
+$c<s<\min(P,d)$. Since $h\ge2$, a defective order exists in this
+range exactly for $d\ge c+2$. In particular the projective boundary
+$d-1=c$ has no defect. This also treats every triple with a binary
+factor, since $c=b$ for the base $(2,b)$. If $d<c$, only orders
+$d<s<c$ require further study.
+
+The first two rows of Table~\ref{tab:exceptions} are
+\cite[Propositions 4.7 and 4.10, Remarks 4.8 and 4.11]{AOP}.
+The exceptional affine dimensions are $4b^2-2$ and $44$,
+respectively. We give a proof of the last row in
+Section~\ref{sec:squares}, including the orders on both sides of the
+classical three-slice obstruction.
+
+\section{Moving the last vectors}\label{sec:transfer}
+
+Suppose we split $D$ into two summands of dimensions $u$ and $d-u$,
+assigning $j$ of the $z_i$ to the first. The rank of this specialization
+is at most
+\[
+ \min\{uP,us+jh\}+\min\{(d-u)P,(d-u)s+(s-j)h\}.
+\]
+At a perfect order $s(h+d)=dP$, equality with $dP$ forces $j=us/d$.
+If this is not integral, one might try to release a point and check
+the two projections of its tangent separately. The difficulty is that
+both projections receive the same tangent vector.
+
+For example, in $(2,2,2,2)$ at $s=3$, one has $P=8$, $h=3$ and $w=5$.
+After giving the first two points the two coordinate labels of the
+last factor, each copy of $W$ has a two-dimensional quotient left.
+The third tangent surjects onto either quotient, since two general
+tangents to the first three factors span $U$ (opposite coordinate
+vertices suffice). Yet its image in the sum of the quotients has
+dimension at most two. Indeed the center directions and the two pure
+labels already account for $6+3+3=12$ dimensions, and the entire
+rank is at most $14$ by Table~\ref{tab:exceptions}.
+
+\subsection{The first variation}
+
+We use the following elementary rank observation twice. If a matrix
+along a regular curve has expansion $A+\epsilon B+O(\epsilon^2)$,
+its rank at a general point of the curve is at least
+\begin{equation}\label{eq:variation}
+       \rank A+\rank\bigl(\ker A\xrightarrow{\,B\,}\coker A\bigr).
+\end{equation}
+In bases isolating an invertible minor of size $\rank A$, the Schur
+complement of that minor has first coefficient the indicated map.
+In particular, at a point of generic rank every derivative maps the
+kernel into the image.
+
+For the rest of this section suppose $s<c$, so $\dim S_i=h$.
+We decompose $D$ into a direct sum of subspaces, called groups, and
+assign each index to one group. The vector $z_i$ is general in its
+assigned group. A group $C$ of width $m=\dim C$, with set of indices
+$I$ of cardinality $k$, contributes to \eqref{eq:quot} the rank of
+\begin{equation}\label{eq:group}
+ B_I:\bigoplus_{i\in I} S_i\longrightarrow W\otimes C,\qquad
+       (u_i)_{i\in I}\longmapsto\sum_{i\in I} u_i\otimes z_i .
+\end{equation}
+Before passage to $W$ these columns are the $k$ affine tangents for
+$Y\times\PP(C)$ and the simple fibers $y_j\otimes C$ for $j\notin I$.
+Their total number is $ms+kh$. A complement of $\langle y_i\rangle$
+in $T_i$ maps isomorphically onto $S_i$. With those lifts understood,
+each kernel vector of \eqref{eq:group} lifts uniquely to a relation
+\begin{equation}\label{eq:relation}
+      \sum_{i\in I}u_i\otimes z_i+\sum_{j=1}^s y_j\otimes c_j=0,
+                    \qquad c_j\in C .
+\end{equation}
+The outside coefficients $c_j$ for $j\notin I$ are independent of the
+complements.
+
+We call the group \emph{high} if $\alpha=kh-mw>0$, \emph{low} if
+$\beta=mw-kh>0$, and exact otherwise. At maximal rank the high
+kernel has dimension $\alpha$. For a low group $C'$ of width $n$
+with indices $J$, the dual of the cokernel consists of the maps
+$F:U\to(C')^*$ satisfying
+\begin{equation}\label{eq:low}
+ F(y_j)=0\quad(1\le j\le s),\qquad
+ F(v)(z_i)=0\quad(i\in J,\ v\in T_i).
+\end{equation}
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+Suppose \eqref{eq:group} has maximal rank in every group. For each
+high group $I$ and low group $J$, suppose there is no pair of a
+nonzero relation \eqref{eq:relation} and a nonzero form
+\eqref{eq:low} for which
+\begin{equation}\label{eq:obstruction}
+                          F(u_i)=0\qquad(i\in I).
+\end{equation}
+Then $R(s)=E(s)$.
+\end{lemma}
+
+\begin{proof}
+Each high $z_i$ can move independently towards every low group.
+The induced maps from the sum of the high kernels to the sum of the
+low cokernels form a linear space. On the ordered pair $I,J$, the
+pairing of the derivative with a relation and a form is
+\[
+                        \sum_{i\in I} F(u_i)(\dot z_i),
+\]
+where $\dot z_i$ denotes the component directed towards $C'$.
+If a map of largest rank in this linear space fails to have maximal
+rank, it has both a nonzero kernel vector and a nonzero annihilator
+of its image. By \eqref{eq:variation} applied to a pencil through
+that map, every other map in the space pairs these two vectors to
+zero. Some high component of the kernel vector and some low component
+of the annihilator are nonzero. Varying just the motions between those
+two groups, one index at a time, gives \eqref{eq:obstruction}.
+This contradiction proves maximal rank of a first variation.
+A second application of \eqref{eq:variation}, now to the original
+matrix, recovers the smaller of the total excess and the total
+shortage. This is exactly the rank missing in \eqref{eq:quot}.
+\end{proof}
+
+For fixed $s$ put
+\begin{equation}\label{eq:counts}
+             x=w/h,\qquad l_m=\floor{mx},\qquad k_m=\ceil{mx}.
+\end{equation}
+It suffices to consider the two assignments $l_m,k_m$ at each width
+when these are at most $s$. Between the sums of the floors and of the
+ceilings every total is attainable, since each difference is at most
+one. Below that interval we may delete assigned indices from low or
+exact groups, and above it we may add indices to high or exact groups.
+This uses monotonicity for \eqref{eq:group} with \emph{all} $s$ centers
+kept in $X$. For instance, a low assignment with total greater than $s$
+only supplies upper bounds on the sizes we may assign independently.
+The actual groups receive disjoint subsets of the $s$ points. Each
+subset can be extended separately to test its rank, and the finitely
+many resulting open conditions hold simultaneously.
+
+\subsection{Differentiating at general points}\label{sub:field}
+
+The next step is to allow the base points to move while the labels
+are fixed. We work at the geometric generic point, over the algebraic
+closure of the rational function field of the independent point and
+label coordinates in their charts. If a polynomial incidence with
+nonvanishing conditions holds generically, it has witnesses there.
+Derivations in the independent coordinates extend uniquely to this
+field by separability. Thus the velocities of the general coordinates
+can be chosen arbitrarily, while the witnesses to a purported
+incidence also vary. All differentiated identities below are
+identities at this generic point.
+
+We will sometimes impose constant linear equations on a space of
+solutions. For example, if a space $V$ has a subspace $V_0$ of
+codimension at least $b$, general constant equations cut $V$ down to
+a $b$-space disjoint from $V_0$. Indeed the required nonzero minors
+can be achieved over the extension field, and complex tuples are
+Zariski dense even for polynomials over that field. One further
+coordinate can normalize a chosen nonzero solution to have value one.
+The equations defining the cut have zero derivative. To conclude that
+a derivative stays in the cut one must still differentiate the
+equations defining $V$ itself.
+
+\section{Three estimates for a matrix base}\label{sec:matrix}
+
+Through Section~\ref{sec:triples} we take
+$Y=\PP^{a-1}\times\PP^{b-1}$ with $2\le a\le b$. Thus $P=ab$ and
+$h=a+b-2$. The usefulness of this base lies in the Hessian of a
+singular bilinear form. Its rank controls how many points can move
+independently while some linear combinations of the forms remain
+singular. We also need a supply of independent tangents before the
+simple fibers are added, and a bound for what remains general after
+projection of the labels.
+
+\subsection{The cost of a singularity}
+
+For $s<c$ define
+\begin{equation}\label{eq:rho}
+ \rho=\min\{j\in\{1,\ldots,a-1\}: j(a+b-2-j)>s-1\}.
+\end{equation}
+The set is nonempty since $(a-1)(b-1)=c-1>s-1$.
+
+\begin{lemma}\label{lem:hessian}
+A nonzero bilinear form through $X$ singular at one of the specified
+points has matrix rank at least $\rho$. Its Hessian on a product chart
+there has rank at least $2\rho$.
+\end{lemma}
+
+\begin{proof}
+With the specified point fixed, such a form descends to the two
+quotients by its factor vectors. The remaining $s-1$ product points
+project to general points of the quotient product. The projective
+variety of matrices of size $(a-1)\times(b-1)$ and rank at most $j$
+has dimension $j(a+b-2-j)-1$, by choosing the image and then the
+map onto it. A nonzero form imposes one condition on each independent
+point parameter, or has empty zero set. The incidence cannot dominate
+the point parameters for $j(a+b-2-j)\le s-1$. This holds for each of
+the finitely many choices of the specified point.
+
+With bases starting at the two factor vectors, the first row and
+column vanish. In the chart where their coordinates are one, the
+Hessian has the remaining rectangle and its transpose off the
+diagonal and zero diagonal blocks. Its rank is twice the original
+matrix rank. At a singular zero a change of chart preserves this rank.
+\end{proof}
+
+Here is the form in which we apply the estimate. Write $y(p)$ for
+the product vector in affine chart coordinates $p$. At distinct
+points $p_j$ let $G_j$ be nonzero bilinear forms through $X$ singular
+at $y_j$. Allow velocities in subspaces $D_j$ of codimension at most
+$v$ in the respective chart spaces. Suppose that on a subspace of
+$\bigoplus_j D_j$ of codimension at most $f$ the variations of the
+forms satisfy
+\[
+                       d(\dot G_j\circ y)_{p_j}|_{D_j}=0 .
+\]
+For example, after some global coefficients have been fixed,
+$\dot G_j$ may be a combination of forms whose differentials vanish
+on $D_j$. Differentiating the singularity equations in the full chart
+and then restricting gives
+\[
+                \Hess_{p_j}(G_j\circ y)(\dot p_j,D_j)=0 .
+\]
+Restriction in the two arguments loses at most $2v$ in rank.
+By Lemma~\ref{lem:hessian} the resulting equations have rank at
+least $2(\rho-v)$ at each index. Since the point variables are
+disjoint, if $\rho>v$ the number of these indices is bounded by
+\begin{equation}\label{eq:cost}
+                       \floor{\frac{f}{2(\rho-v)}} .
+\end{equation}
+The spaces $D_j$ enter only after differentiation, so no derivatives
+of a chosen basis of $D_j$ occur.
+
+\subsection{Tangents before adding simple fibers}
+
+\begin{lemma}\label{lem:capacity}
+For $2\le n\le a$, any list of at most
+\begin{equation}\label{eq:capacity}
+ p_n=n\min\left\{\floor{a/2},\floor{(b-n+2)/2}\right\}
+\end{equation}
+general affine tangents in format $(a,b,n)$ is independent.
+\end{lemma}
+
+\begin{proof}
+Writing $p_n=nL$, we put $n$ points in each of $L$ disjoint pairs of
+first coordinates. In one pair of coordinates the contributions are
+the $n$ local tangents in $(2,b,n)$ and $n(L-1)$ simple fibers of
+width two from the other pairs. Each unused first coordinate receives
+$nL$ general product vectors in the other factors, independent since
+$L\le b$. The decomposition separates the columns, as variations in
+the first factor may be taken along individual coordinates outside
+the point's own pair.
+
+To check one pair, the last two factors of the local points may be
+specialized to $(e_i,e_i)$, $1\le i\le n$, with pairwise
+nonproportional first vectors. View the resulting vectors as a
+$b$-by-$n$ array of two-vectors. Both coordinates occur at each
+diagonal cell, and the two labels at an off-diagonal cell of the
+$n$-square also span the two-space. In each remaining row one
+direction occurs in every cell, prescribed by its column. This gives
+$2n^2+(b-n)n=n(b+n)$ dimensions, the full tangent count.
+
+The quotient has one dimension per remaining cell. There are
+$2(L-1)\le b-n$ rows available in pairs. In a pair of rows, the $2n$
+cells can be paired with distinct column labels in each pair. For
+even $n$ all pairs can lie within rows. For odd $n$ we leave one
+cell in each row with different column labels and pair the rest
+within the rows. A simple fiber supported on two cells in the same
+row fills their quotients, since their two quotient functionals are
+independent. For the two leftovers a product supported on their
+rectangle suffices, as the crossed cells have already been filled.
+This uses exactly $n$ fibers per row pair. The rank conditions for
+different first-coordinate pairs and unused coordinates are open on
+the same irreducible parameter space. Each is attainable by the
+calculation above, hence all hold at once. Independence for fewer
+points follows by deletion.
+\end{proof}
+
+Consequently a lower bound for the rank of $j$ general tangents in
+width $r\le a$ is
+\begin{equation}\label{eq:Tr}
+ T_r(j)=
+ \begin{cases}
+ u(a+b-u),\quad u=\min(j,a), & r=1,\\
+ (h+r)\min(j,p_r),& r\ge2 .
+ \end{cases}
+\end{equation}
+In width one, for $j\le a$ the tangent sum is the sum of the row and
+column rectangles on the two spans of dimension $j$. At $j=a$ it is
+already the entire matrix space.
+
+\subsection{Projections depending on the points}
+
+\begin{lemma}\label{lem:projection}
+For $k$ general labels in an $n$-space, every quotient of dimension
+$r$ leaves at least $k-r(n-r)$ projected labels general over the field
+of all base points, in suitable coordinates on the quotient.
+\end{lemma}
+
+\begin{proof}
+Over the field of the base points the labels have transcendence degree
+$nk$. After choosing an identity minor in the quotient map, its other
+entries have transcendence degree at most $r(n-r)$. Those entries, the
+projected labels and the $n-r$ omitted coordinates of each original
+label recover the entire list. The projected tuple therefore has
+transcendence degree at least $rk-r(n-r)$. Reading the vectors in
+order, each that adds less than $r$ to the transcendence degree
+accounts for at least one unit of the deficit. The vectors that add
+$r$ remain algebraically independent when the others are omitted.
+This count allows the quotient itself to depend on the points and
+labels.
+\end{proof}
+
+\section{One group and the support of a relation}\label{sec:support}
+
+A high group can contribute to a motion only through its relations.
+We first determine their dimension. We then show that even after a
+specified number of simple fibers is ignored, the coefficients of
+each nonzero relation on the other fibers span the group. The latter
+assertion will prevent an annihilator from being invisible to the
+motion.
+
+Let $\mathcal Q$ be a nonempty set of widths in $\{2,\ldots,a\}$ and
+$Q=\max\mathcal Q$. We assume $h<w<P$, $\rho>Q$ and the following
+conditions for \emph{every} $2\le n\le Q$, including intermediate
+widths. The integer $j$ depends on $r$.
+\begin{equation}\label{eq:single}
+\begin{aligned}
+ k_n&\le\min(s,p_n),\\
+ j=l_n-r(n-r)&\ge0 &&(1\le r<n),\\
+ u(a+b-u-1)&\ge w &&(r=1,\ u=\min(j,a)),\\
+ j&\ge k_r &&(2\le r<n).
+\end{aligned}
+\end{equation}
+
+\begin{proposition}\label{prop:one}
+For $2\le n\le Q$ and either $l_n$ or $k_n$ assigned points,
+\eqref{eq:group} has maximal rank. Every nonzero annihilator as in
+\eqref{eq:low} has rank $n$ as a map from $U$.
+\end{proposition}
+
+\begin{proof}
+We prove both assertions by induction on $n$. If a nonzero
+annihilator $F$ has rank $r<n$, its pairing with the labels factors
+through the quotient by $\ker F^*$ of dimension $r$. By
+Lemma~\ref{lem:projection}, the induced form annihilates the
+tangents of $j$ points with general projected labels, as well as the
+fibers over all $s$ centers. For $r\ge2$, the induction at $k_r$
+gives spanning, by the last line of \eqref{eq:single}. For $r=1$,
+$u$ of the tangents span a space of dimension $u(a+b-u)$ and the
+remaining $s-u$ simple points fill it out to $P$ by the third line.
+This also starts the induction at $n=2$. Thus every nonzero $F$ has
+full rank.
+
+If maximal rank fails, there are both a nonzero relation and a
+nonzero annihilator. In the unquotiented matrix, variation of a
+single outside point $j$ differentiates just its simple fiber.
+By \eqref{eq:variation}, for every relation and every annihilator,
+\[
+                       F(dy_j)(c_j)=0
+\]
+as a differential on the chart. We fix a nonzero relation and select
+an annihilator by constant linear equations cutting its space to a line,
+followed by normalization. If $c_j\ne0$, then
+$F(\cdot)(c_j)$ is nonzero by full rank and singular at $y_j$.
+The space $D_j=\ker(F\,dy_j)$ has codimension at most $n-1$.
+
+For velocities in $D_j$ with the other points fixed, the differentiated
+annihilator equations for $\dot F$ are homogeneous. At the moving
+point this follows from $F(\dot y_j)=0$, and all the assigned points
+are stationary. The cut and normalization therefore force $\dot F=0$.
+The remaining variation $F(\cdot)(\dot c_j)$ has zero differential
+on $D_j$. Equation~\eqref{eq:cost} with $f=0$ rules out this index.
+All outside coefficients must vanish, contrary to independence of the
+assigned tangents by Lemma~\ref{lem:capacity} and \eqref{eq:single}.
+\end{proof}
+
+\subsection{How many outside coefficients can be discarded?}
+
+Fix a high group $C$ of width $m$ with $k=k_m$ indices and excess
+$\alpha=kh-mw>0$. If almost all the outside coefficients of a relation
+lie in a hyperplane, restricting their fibers to that hyperplane
+creates many annihilators. Their variations will force the coefficients
+into a still smaller subspace. To measure the possible losses in this
+argument, for an initial integer $E_1\ge0$ define
+\begin{equation}\label{eq:rec}
+ t_r=r(m-r),\qquad
+ E_{r+1}=E_r+\floor{\frac{t_r}{\rho-(m-r)+1}}
+                     \qquad(1\le r<m).
+\end{equation}
+
+\begin{lemma}[Support of a relation]\label{lem:support}
+In addition to the hypotheses of Proposition~\ref{prop:one}, suppose
+\begin{equation}\label{eq:support}
+\begin{aligned}
+ T_r(k-t_r)&>r(w+k+E_r)+\alpha+t_r &&(1\le r<m),\\
+ s-k-E_m&\ge\alpha .
+\end{aligned}
+\end{equation}
+For every nonzero relation \eqref{eq:relation}, the $c_j$ with
+$j\notin I$ span $C$ even after any $E_1$ of them are discarded.
+\end{lemma}
+
+\begin{proof}
+Failure of the assertion gives a hyperplane containing the coefficients
+at all but at most $E_1$ outside indices. More generally suppose that
+there is a subspace $H\subset C$ of codimension $r<m$ containing all
+but $e_0\le E_r$ of them. Denote the outside indices still subject
+to the restriction by $J_0$, of size $s-k-e_0$. We shall increase the
+codimension by one. The point is to allow $H$ to depend on all the
+data.
+
+Let $A$ denote the matrix retaining the assigned tangents and the
+exceptional fibers in full and restricting the fibers at $J_0$ to $H$.
+Its domain has dimension $mP+\alpha-r|J_0|$. Projection of its image
+to $U\otimes(C/H)$ has rank at least $T_r(k-t_r)$ by
+Lemma~\ref{lem:projection} and \eqref{eq:Tr}. In particular
+\[
+ \dim\bigl(\im A\cap(U\otimes H)\bigr)
+            \le mP+\alpha-r|J_0|-T_r(k-t_r).
+\]
+Every functional on $U\otimes H$ annihilating this intersection
+extends to one annihilating $\im A$, first by zero on $\im A$ and
+then by linear extension. The space of restrictions to $U\otimes H$
+of the annihilators $G:U\to C^*$ thus has dimension at least
+\[
+              T_r(k-t_r)-r(w+k+e_0)-\alpha>t_r .
+\]
+Constant equations cut the space of annihilators down to a space
+$\mathcal G$ of dimension $t_r+1$ on which restriction is injective,
+as in Section~\ref{sub:field}.
+
+We now move just the points of $J_0$. The velocity of $H$ has at most
+$t_r$ parameters on a Grassmann chart. When $\dot H=0$, every
+$\dot c_j$ at a restricted index still belongs to $H$.
+Differentiating \eqref{eq:relation} modulo $\im A$ gives
+\begin{equation}\label{eq:supportmotion}
+                  \sum_{j\in J_0} G(\dot y_j)(c_j)=0
+                            \qquad(G\in\mathcal G).
+\end{equation}
+Before imposing $\dot H=0$, the map from velocities to $\mathcal G^*$
+on the left therefore has rank at most $t_r$. Some nonzero normalized
+$G\in\mathcal G$ annihilates its entire image. With this $G$,
+\eqref{eq:supportmotion} holds for arbitrary velocities at a single
+index. It follows that $G(\cdot)(c_j)$ is singular at $y_j$ for each
+$j\in J_0$. All contractions of $G$ by elements of $H$ vanish on
+$X$ because $A$ contains at least $y_i\otimes H$ at every center.
+
+For the second variation we move only the points where the scalar
+form $G(\cdot)(c_j)$ is nonzero. We restrict the velocities there to
+the kernel of $G(dy_j)|_H$, of codimension at most $\dim H-1$ by
+singularity. With $\dot H=0$ these motions make the differentiated
+equations for $G$ homogeneous, so $\dot G$ lies in $\mathcal G$ with
+normalizing coordinate zero. Fixing both $H$ and $G$ to first order
+therefore costs at most $2t_r$ conditions. The variations of the
+$c_j$ lie in $H$ and their contractions with $G$ have zero
+differential on the allowed spaces. By \eqref{eq:cost} at most
+\[
+                       \floor{\frac{t_r}{\rho-\dim H+1}}
+\]
+of the scalar forms are nonzero. The other coefficients lie in the
+kernel of $H\to U^*$ given by contraction with $G$. This kernel is
+proper by injectivity of restriction on $\mathcal G$. A subspace
+containing it of codimension $r+1$ in $C$ gives the next step with
+at most $E_{r+1}$ exceptions.
+
+At codimension $m$ we obtain a relation on the assigned tangents
+and at most $E_m$ outside fibers. The assigned tangents alone are
+independent. Once a relation occurs, each further general fiber
+increases the kernel dimension by at least one. Indeed, the rank
+increments of the successive fibers are nonincreasing by submodularity
+of dimension, since any two subsets of the same size give the same
+generic rank. The first dependence makes an increment less than $m$.
+The final kernel consequently has dimension at least
+$1+s-k-E_m>\alpha$, contradicting Proposition~\ref{prop:one}.
+\end{proof}
+
+\section{The joint rank criterion}\label{sec:joint}
+
+It remains to exclude a high relation and a low form annihilating the
+same tangent vectors. The low form can vary in a space whose dimension
+is the shortage of its group. We will construct a second form outside
+the span of its coordinates, and count how many singular combinations
+of the two can survive independent motions of the outside points.
+
+\begin{theorem}[Matrix criterion]\label{thm:matrix}
+Suppose $d$ is a sum of widths from $\mathcal Q$, and the hypotheses
+of Proposition~\ref{prop:one} hold. For each $m,n\in\mathcal Q$ with
+\[
+ k=k_m,\quad \alpha=kh-mw>0,\qquad
+ l=l_n,\quad \beta=nw-lh>0,
+\]
+assume $\rho\ge m+n$, and assume \eqref{eq:support} with
+\begin{equation}\label{eq:initial}
+                 E_1=l+\floor{\frac{\beta-1}{\rho-n-m+1}} .
+\end{equation}
+Finally, suppose for these pairs that
+\begin{equation}\label{eq:joint}
+              n\left(k-\floor{\frac{\beta-1}{2(\rho-n+1)}}\right)
+                    \ge\alpha+\beta+nm .
+\end{equation}
+Then $R(s)=E(s)$. For a fixed assignment of the adjacent counts in
+\eqref{eq:counts}, the pair hypotheses need only hold for the ordered
+high and low pairs actually used.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:transfer} and the discussion of \eqref{eq:counts},
+we may assume for a contradiction that \eqref{eq:obstruction} holds
+for some nonzero high relation and low annihilator $F$. A coordinate
+of $F$ is normalized to one.
+
+First consider the indices $i\in I$ where $\dim F(T_i)<n$.
+At each, some nonzero linear combination of the coordinates of $F$
+is singular. It is a nonzero scalar form by Proposition~\ref{prop:one}.
+Allowing velocities in $\ker(F\,dy_i)$ costs at most $n-1$ dimensions
+per point. These are simple points in \eqref{eq:low}, so $\dot F$
+lies in the homogeneous normalized solution space of dimension
+$\beta-1$. Once $\dot F=0$, variations of the combining scalars have
+zero differential on the allowed velocities. By \eqref{eq:cost} there
+are at most $\floor{(\beta-1)/(2(\rho-n+1))}$ such indices.
+
+Let $V$ be the space of $G:U\to C^*$ with
+\[
+              G(X)=0,\qquad
+              G(T_i\cap\ker F)(z_i)=0\quad(i\in I).
+\]
+Beyond the center, the condition at $i$ costs at most
+$h-\dim F(T_i)$ equations. Thus \eqref{eq:joint} gives
+\[
+       \dim V\ge mw-kh+\sum_{i\in I}\dim F(T_i)\ge\beta+nm .
+\]
+The maps all of whose scalar coordinates belong to the span of the
+$n$ coordinates of $F$ form an $nm$-space in $V$. Constant equations
+cut $V$ down to a $\beta$-space $\mathcal G$ disjoint from that
+subspace.
+
+Let $J_0$ consist of the indices outside $I\cup J$. At these points
+we first allow velocities in $\ker(F\,dy_j)$. The variation of $F$
+again has at most $\beta-1$ parameters. When $\dot F=0$, the fixed
+high points and \eqref{eq:obstruction} give
+$\dot u_i\in T_i\cap\ker F$. After differentiation of
+\eqref{eq:relation} it follows that
+\[
+                 \sum_{j\in J_0} G(\dot y_j)(c_j)=0
+                                     \qquad(G\in\mathcal G).
+\]
+As a map to $\mathcal G^*$ on all the allowed velocities the left
+side therefore has rank at most $\beta-1$. A nonzero normalized
+$G\in\mathcal G$ annihilates the image. Varying one point at a time
+shows that the differential of $G(\cdot)(c_j)$ belongs to the row
+span of $F\,dy_j$. Hence there is a combination $\lambda_j F$ such
+that
+\begin{equation}\label{eq:combination}
+        G_j=G(\cdot)(c_j)-\lambda_j F
+                  \quad\text{is singular at }y_j\quad(j\in J_0).
+\end{equation}
+Both terms vanish on $X$. We take $\lambda_j=0$ if $c_j=0$.
+
+The restriction on velocities must now be strengthened. Indeed,
+differentiating $G(y_j)=0$ gives $\dot G(y_j)=-G(\dot y_j)$, which
+need not vanish on $\ker(F\,dy_j)$. At the points where $G_j$ is a
+nonzero form we therefore allow velocities in
+\[
+                   D_j=\ker(F\,dy_j)\cap\ker(G\,dy_j),
+\]
+fixing all other points. Since $c_j\ne0$, \eqref{eq:combination}
+gives at least one dependence among the $n+m$ differentials, so
+$\operatorname{codim}D_j\le n+m-1$. When $\dot F=0$, the derivative
+$\dot G$ now lies in $\mathcal G$ with normalizing coordinate zero.
+For the constraints at the fixed high points, this follows by writing
+$G(\cdot)(z_i)|_{T_i}$ as a linear combination of the coordinates
+of $F|_{T_i}$ and differentiating. The derivatives of the combining
+coefficients still multiply forms vanishing on $T_i\cap\ker F$.
+
+Thus fixing $F,G$ costs at most $2\beta-2$ conditions. Variations of
+$c_j,\lambda_j$ contribute differentials zero on $D_j$. With
+$v=n+m-1$, \eqref{eq:cost} bounds the number of nonzero forms
+\eqref{eq:combination} by the floor in \eqref{eq:initial}.
+We may discard those indices and the $l$ low points. By
+Lemma~\ref{lem:support} the remaining $c_j$ span $C$, and every
+corresponding $G_j$ vanishes identically. It follows that every
+coordinate of $G$ lies in the span of the coordinates of $F$.
+This contradicts the choice of $\mathcal G$.
+\end{proof}
+
+The last assertion of the theorem is useful when a width occurs only
+on one side of the transfer. Exact groups require no pair test.
+The conditions on smaller widths in \eqref{eq:single} remain essential
+for the induction inside a group.
+
+\section{Applying the matrix criterion to triples}\label{sec:triples}
+
+The useful widths depend on the gap between the two neighboring
+counts in \eqref{eq:counts} and the capacity in \eqref{eq:capacity}.
+Widths four and five suffice for comparable dimensions. For larger
+ratios we increase the widths, or change which factor is split.
+
+At either order \eqref{eq:critical} we have
+\begin{equation}\label{eq:rounding}
+        x_*=\frac{P}{h+d},\qquad |x-x_*|<\frac1h ,
+\end{equation}
+since $P-dx_*=hx_*$. We first distinguish a largest factor $d$,
+so $a\le b\le d$. Then $s\ge ab/3-1$ since $h\le2d$.
+For $a\ge96$, the inequality
+\[
+       (a/6)(a+b-2-a/6)\le ab/3-2
+\]
+gives $\rho\ge a/6$ whenever $s<c$. In all the applications below
+$x>1$, which ensures this last condition.
+
+\subsection{Largest dimension at most twice the smallest}
+
+\begin{proposition}\label{prop:two}
+If $96\le a\le b\le d\le2a$, the triple is nondefective.
+\end{proposition}
+
+\begin{proof}
+Every $d\ge12$ is a sum of fours and fives, by using $d\bmod 4$
+fives and filling the rest with fours. The estimates needed for
+these widths are
+\begin{equation}\label{eq:twobounds}
+ 2a-2\le h\le3a-2,\qquad
+ a/4\le x\le 2a/5+1/4,\qquad 20x\ge2h+a .
+\end{equation}
+Indeed $a^2/(4a-2)\le x_*\le2a^2/(5a-2)$, which gives the first
+bounds on $x$ after rounding. With $B=b/a$, the concave function
+$20B/(3+B)-2(1+B)$ has minimum one on $[1,2]$. The replacement of
+$a+b$ by $h$ in $2h$ gains four, more than the loss $20/h$.
+
+For $2\le n\le5$ we have $p_n/n\ge a/2-2$, so $k_n\le\min(s,p_n)$.
+For $2\le r<n$, the projected count is at least
+$nx-1-r(n-r)\ge k_r$ since $x\ge24$.
+When $r=1$, $\floor{nx}-(n-1)\ge\floor{2x}-1$.
+The integer function $u(h+1-u)$ is nondecreasing up to $a$,
+so it suffices to take $u=\min(a,\floor{2x}-1)$. For $u=a$ the
+condition is $s\ge a$. Otherwise $2x-2\le u\le a-1$ and
+\begin{align*}
+ u(h+1-u)-hx
+ &\ge (2x-2)(h+3-2x)-hx\\
+ &=x(h-4x)-2h+10x-6>0 .
+\end{align*}
+The last inequality uses $h-4x\ge2a/5-3$, $x\ge a/4$ and $2h\le6a$.
+This proves \eqref{eq:single}.
+
+For a high and a low group the floor in \eqref{eq:joint} is at most
+$3a/(2(a/6-4))\le12$. When $m=n$ we have $\alpha+\beta=h$ and
+$m^2x-h\ge a$. For $m\ne n$ we have $\alpha+\beta<2h$ and
+$mnx-2h\ge a$ by \eqref{eq:twobounds}. Both margins exceed
+$5(12+5)$, proving \eqref{eq:joint}. Also $\rho\ge m+n$ and
+$E_1\le l_n+42$, since $3a/(a/6-9)\le42$. All increments in
+\eqref{eq:rec} vanish, as $t_r\le6$ and $\rho-(m-r)+1\ge13$.
+Consequently $k+E_r\le4a+46$, and $s-k-E_m\ge\alpha$.
+
+For $r=1$ in \eqref{eq:support}, $k-t_1\ge a-4$ implies
+$T_1(k-t_1)\ge ab-4(a+4)$. The required strict inequality follows
+from $s\ge a^2/3-1>4(a+4)+4a+46+3a+6$.
+For $2\le r<m$,
+\[
+       k-t_r-rx\ge x-4,\qquad p_r-rx\ge r(a/10-9/4).
+\]
+Both are at least $a/5-9/2$. The resulting margin in
+$T_r(k-t_r)-rw$ is at least
+\[
+            h(a/5-9/2)>4(4a+46)+3a+6
+\]
+for $a\ge96$. This proves \eqref{eq:support} and hence both
+critical ranks by Theorem~\ref{thm:matrix}.
+\end{proof}
+
+\subsection{An arbitrary bound on the ratio}
+
+\begin{proposition}\label{prop:ratio}
+For any integer $L\ge2$, if $a\le b\le d\le La$ and
+$a\ge1000(L+2)^2$, the triple is nondefective.
+\end{proposition}
+
+\begin{proof}
+With $K=L+2$ and $q=\ceil{4\sqrt K}$, widths $q,q+1$ make the
+product of two widths large enough for \eqref{eq:joint} while
+keeping the loss $r(m-r)$ in projection small. Both are at most
+$5\sqrt K$, and $d\ge q(q-1)$ admits such a decomposition by using
+$d\bmod q$ copies of $q+1$.
+
+The analogues of \eqref{eq:twobounds} are
+\begin{equation}\label{eq:Lbounds}
+ h\le Ka,\qquad \frac{a}{2K}\le x\le\frac a2-\frac{a}{8K},
+                    \qquad h\le 3Kx .
+\end{equation}
+For the first two bounds on $x$ we have
+$a/K\le x_*\le aL/(1+2L-2/a)$ before rounding. For the last one,
+\[
+                   \frac{h}{x_*}\le\frac{(1+B)(1+B+L)}{B},
+                     \qquad B=b/a.
+\]
+The right side is convex in $B$ and bounded by $2K$ at both
+endpoints of $[1,L]$. Equation~\eqref{eq:rounding} gives the stated
+margin.
+
+For all required widths $p_n/n\ge a/2-5\sqrt K/2$. Thus
+$k_n\le\min(s,p_n)$, and $(n-r)(x-r)>2$ gives the projected counts
+for $r\ge2$. In the scalar projection we use the calculation with
+$u=\min(a,\floor{2x}-1)$ from Proposition~\ref{prop:two}.
+Here
+\[
+ x(h-4x)\ge x(2a-2-4x)\ge a^2/(10K)>2Ka ,
+\]
+where the concave quadratic takes its minimum at one of the endpoints
+in \eqref{eq:Lbounds}. This proves \eqref{eq:single}.
+
+Since $\rho\ge a/6$, we have $\rho-m-n+1\ge a/8$.
+The floor in \eqref{eq:joint} is at most $4K$ and that in
+\eqref{eq:initial} at most $8K$. Now
+\[
+ mnx\ge16Kx\ge16h/3,\qquad n(4K+m)\le20K^{3/2}+25K<h .
+\]
+Together with $\alpha+\beta<2h$ this proves \eqref{eq:joint}.
+The increments in \eqref{eq:rec} vanish, as $t_r\le25K/4$ and
+$\rho-(m-r)+1\ge a/8$. Thus $k+E_r\le6\sqrt K\,a$, and the lower
+bound on $s$ gives $s-k-E_m\ge\alpha$.
+
+For $2\le r<m$, the inequalities
+\[
+ k-t_r-rx\ge(m-r)(x-r),\qquad
+ p_r/r-x\ge a/(8K)-5\sqrt K/2
+\]
+give $\min(k-t_r,p_r)-rx\ge a/(10K)$.
+The margin over $rw$ in \eqref{eq:Tr} is at least $100Kh$, whereas
+$r(k+E_r)+\alpha+t_r\le30Ka+h+25K/4$.
+For $r=1$, if $k-t_1\ge a$ then $T_1=P$ and the margin is $s$.
+Otherwise $k-t_1\ge mx-m+1\ge6x$. Since $a\le(h+2)/2$,
+\[
+                     T_1(k-t_1)\ge3x(h+2)=3w+6x .
+\]
+In both cases the margin over $w$ exceeds
+$6\sqrt K\,a+Ka+25K/4$ by \eqref{eq:Lbounds} and $s\ge ab/3-1$.
+This completes \eqref{eq:support}.
+\end{proof}
+
+\subsection{Splitting the smallest factor}
+
+\begin{proposition}\label{prop:gap}
+If $200\le a\le b\le d$ and $d-b\le a-64$, the triple is
+nondefective.
+\end{proposition}
+
+\begin{proof}
+The large ratio $b/a$ is harmless when we split the factor of
+dimension $a$. The matrix now has size $b\times d$, so
+$P=bd$, $h=b+d-2$ and $x_*=bd/(a+h)$. At the critical orders,
+\begin{equation}\label{eq:gapbounds}
+ s\ge ab/3-1,\quad \rho\ge a/9,\quad
+ b/3\le x\le b/2-7,\quad 2b-2\le h\le3b .
+\end{equation}
+The first two estimates follow from $d\ge(a+b)/2$ and
+$(a/9)(h-a/9)\le ab/3-2$. For the others, $x_*\ge b^2/(3b-2)$ and
+\[
+            b/2-x_*=\frac{b(a-2-(d-b))}{2(a+h)}\ge62/8
+\]
+before rounding. In particular $\rho\ge23$.
+
+With widths four and five the capacities per coordinate are at
+least $b/2-2$. For $r\ge2$ the difference $(n-r)(x-r)>2$ gives
+the projected counts. The scalar projection is now capped at $b$.
+The calculation of Proposition~\ref{prop:two} applies since
+$h-4x\ge26$, $x\ge b/3$ and $2h\le6b$.
+The loss inside the parentheses in \eqref{eq:joint} is at most
+$3b/38$. For equal widths $m^2x-h\ge7b/3$ and for unequal widths
+$mnx-2h\ge2b/3$. Both bounds exceed $5(5+3b/38)$.
+
+The increments in \eqref{eq:rec} are zero and
+$k+E_1\le5b+1+3b/14\le5.3b$. Thus $s-k-E_m\ge\alpha$ by
+\eqref{eq:gapbounds}. At $r=1$, $k-t_1\ge b$ gives projected rank
+$bd$, which suffices by the same estimate on $s$. For $r\ge2$ the
+surplus $\min(k-t_r,p_r)-rx$ is at least $5r$, since
+$p_r/r-x\ge5$ and $k-t_r-rx\ge x-4$. Hence the rank margin over
+$rw$ is at least $5r(2b-2)>5.3rb+3b+6$ as required.
+\end{proof}
+
+\subsection{Finite choices of widths}\label{sub:allocation}
+
+For $25\le a<96$ and $a\le b\le d\le2a$, the inequalities of
+Theorem~\ref{thm:matrix} can be tested directly. One triple,
+$(29,29,29)$, is treated solely by the cyclic construction of
+Section~\ref{sec:cyclic}. The other $149\,170$ triples give
+$293\,573$ format--order pairs when we count the two orders in
+\eqref{eq:critical} only once if equal. In $7\,720$ of these tests
+the calculation uses a separate assignment after trying widths
+four and five.
+
+Here is the precise search for such an assignment. For each choice
+of the distinguished factor, the candidate widths are two through
+six. A width $m$ is retained if it satisfies the single-group
+hypotheses through $m$. Its possibilities $(m,l_m)$ and $(m,k_m)$
+are sorted by the sign of the excess, with zero recorded once.
+For a list $\mathcal L$ of possibilities the set of attainable point
+counts at total width $z$ is given by
+\[
+ A_0=\{0\},\qquad A_z=
+ \bigcup_{\substack{(m,k)\in\mathcal L\\m\le z}}(k+A_{z-m})
+                       \quad(z>0).
+\]
+Repeated widths are allowed. Low and exact groups suffice if a total
+at least $s$ occurs at the required width. High and exact groups
+suffice if a total at most $s$ occurs. In the remaining search, for
+each subset of high types the admissible low types are those passing
+all the directed pair tests with that subset. The recurrence for
+these types together with the exact ones must then attain $s$
+itself. Its largest width has passed \eqref{eq:single} for all
+intermediate widths as well. Each successful choice therefore proves
+the required rank.
+
+The same calculation gives ten further critical orders for
+$21\le a<25$ among $(a,a,a)$ and $(a,a,a+1)$ outside the cyclic
+list. Explicitly, these are the cube with $a=22$ and the four
+adjacent triples with $21\le a\le24$. The finite sets and the
+evaluation of the inequalities are included in \texttt{verify.py}.
+
+\section{More than three factors}\label{sec:many}
+
+For a general Segre base $Y$, a singular multilinear form can have
+zero Hessian. There is also a compensating change. After three or
+more factors the ambient dimension $P$ can be large compared with
+$h^2$. We can then work with groups of width one, where a single
+condition from the first nonzero Taylor term at each of many points
+will suffice.
+
+\subsection{Lines in a ruling}
+
+A ruling line of a prescribed type varies just one specified factor
+of $Y$. Its affine span is the two-space generated by a product
+vector and a direction in that factor. We need a simple independence
+property for such spaces.
+
+\begin{lemma}\label{lem:ruling}
+Suppose $A\subset U$ is the span of independently general affine
+tangent spaces of $Y$ and independently general two-spaces of ruling
+lines of prescribed types. If $\operatorname{codim}A>h+1$, then $A$
+meets a fresh general ruling two-space of any prescribed type in zero.
+\end{lemma}
+
+\begin{proof}
+Let $B$ be the fresh two-space. A proper $A$ cannot contain a
+general $B$, since the spaces of its type together span $U$.
+Suppose that $A\cap B$ is a line. Adding a fresh member of any
+type in the list defining $A$ leaves the enlarged span proper,
+as the added member costs at most $h+1$ dimensions. The enlarged
+span is still independent of the choice of $B$, so its intersection
+with $B$ is the same line. Replacing a member by a fresh one
+preserves this line by comparing the two lists with their union.
+
+Successive replacements compare two independently general lists.
+For fixed general $B$ and one general list, the intersection line
+therefore belongs to the span of a dense set of lists. Membership
+of a fixed vector in a span is closed by minors on the open set
+where the rank of the list is maximal. Thus the intersection of
+all spans on this open set contains a nonzero vector. The set of
+lists is invariant under the product of the general linear groups,
+so this intersection is invariant too. Diagonal changes of basis
+isolate a basis tensor from a nonzero vector by interpolation, and
+permutations give every basis tensor. The intersection would be $U$,
+contrary to the codimension hypothesis.
+\end{proof}
+
+\subsection{A scalar transfer criterion}
+
+\begin{theorem}\label{thm:scalar}
+Suppose $s<c$ and write $P-s=qh+b_0$, $0\le b_0<h$. Assume that
+$q+1$ general affine tangents of $Y$ are independent. If $s\le dq$,
+$s\ge d(q+1)$ or $b_0=0$, then $R(s)=E(s)$. In the remaining case
+the same conclusion holds provided
+\begin{equation}\label{eq:scalar}
+ q\ge h,\qquad s-q-b_0+2>h+1,\qquad s-2q-h+1>2b_0-1 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In a coordinate line, $q$ assigned tangents with the remaining
+centers give independent columns, and $q+1$ assigned tangents with
+the remaining centers span. This follows by adding the general
+simple points after the full tangents. If fewer than $q$ points are
+available, independence of the smaller lists suffices. The unmixed
+cases follow from the allocation argument after
+Lemma~\ref{lem:transfer}. Otherwise a high group $I$ has $q+1$
+points with excess $\alpha=h-b_0$, and a low group $J$ has $q$
+points with shortage $b_0$.
+
+Suppose \eqref{eq:obstruction} holds. The labels can be scaled to
+one. Absorbing the radial terms of the assigned points into their
+tangent vectors gives
+\begin{equation}\label{eq:scalarrel}
+          \sum_{i\in I}u_i+\sum_{j\notin I}c_jy_j=0,
+                         \qquad u_i\in T_i\cap\ker F .
+\end{equation}
+At most $\alpha-1$ outside coefficients vanish. Indeed deletion of
+any $\alpha$ simple points leaves an independent list by the
+one-coordinate count. Also, $d(F\circ y)$ is nonzero at every
+point outside $J$. A zero there would make $F$ annihilate $q+1$
+tangents and the remaining centers, which span.
+
+We need this gradient to be nonzero on \emph{each} factor at many
+of the outside points. At most $b_0-1$ points outside $J$ can have
+zero differential on some whole factor. Otherwise, at $b_0$ such
+points prescribe one factor apiece on which it vanishes. After the
+$q$ low tangents, a ruling two-space of each prescribed type can
+be inserted independently at these points. Just before the last
+insertion the codimension is
+\[
+ P-q(h+1)-2(b_0-1)=s-q-b_0+2>h+1,
+\]
+so Lemma~\ref{lem:ruling} applies at every insertion. The remaining
+$s-q-b_0$ general simple points then fill $U$, since
+$qh+s+b_0=P$. All these spaces would be annihilated by $F$.
+Here the directions on the rulings may be chosen independently at
+the given general centers, and the open conditions hold for every
+one of the finitely many prescriptions.
+
+With $F$ normalized, let $V$ consist of forms vanishing on $X$
+and on $T_i\cap\ker F$ for $i\in I$. The gradient on $I$ is nonzero,
+so
+\[
+          \dim V\ge w-(q+1)(h-1)=q+1-h+b_0>b_0.
+\]
+Constant equations cut out a $b_0$-space $\mathcal G$ in $V$
+disjoint from $\langle F\rangle$. Let $J_0$ consist of the indices
+outside $I\cup J$ with $c_j\ne0$ and with gradient nonzero on each
+factor. The two preceding counts give
+\[
+ |J_0|\ge s-(2q+1)-(\alpha-1)-(b_0-1)=s-2q-h+1.
+\]
+Only these points move, with velocities in $\ker d(F\circ y)_{p_j}$.
+Then $\dot F$ has at most $b_0-1$ parameters, and when $\dot F=0$
+the derivative of \eqref{eq:scalarrel} shows that $\sum c_j\dot y_j$
+is annihilated by $V$. Thus the map of the allowed velocities into
+$\mathcal G^*$ has rank at most $b_0-1$. A nonzero normalized
+$G\in\mathcal G$ annihilates its image. Since $c_j\ne0$, this gives
+\begin{equation}\label{eq:proportional}
+          d(G\circ y)_{p_j}=\lambda_j d(F\circ y)_{p_j}
+                              \qquad(j\in J_0).
+\end{equation}
+By \eqref{eq:proportional} these velocities already annihilate
+both differentials. When $\dot F=0$ the equations
+defining $\mathcal G$ put $\dot G$ in the same space with normalizing
+coordinate zero. Fixing both forms costs at most $2b_0-2$ conditions.
+
+For each $j\in J_0$ the polynomial
+$g_j=(G-\lambda_j F)\circ y$ in fresh chart variables is nonzero,
+because $F,G$ are independent and the chart spans $U$.
+Its order of vanishing at $p_j$ is some $p\ge2$.
+Write $\ell=d(F\circ y)_{p_j}$ and keep $F,G$ fixed to first order.
+
+If $p=2$, the Hessian of $g_j$ cannot vanish on
+$\ker\ell\times\ker\ell$. Otherwise its quadratic form is divisible
+by $\ell$. Multilinearity makes the quadratic form vanish on each
+individual factor block. As $\ell$ is nonzero on each block, the
+other linear factor would vanish on every block, contradicting
+$p=2$. Differentiation of \eqref{eq:proportional} and restriction
+to $\ker\ell$ remove the term $\dot\lambda_j\ell$ and impose at
+least one condition on the allowed velocity.
+
+If $p>2$, the Hessian vanishes and differentiation of
+\eqref{eq:proportional} first gives $\dot\lambda_j=0$. All
+derivatives of order $p-1$ vanish at the geometric generic point.
+Differentiating those identities yields
+\[
+                   D^p g_j(\dot p_j,\cdot,\ldots,\cdot)=0 .
+\]
+If this imposed no condition on $\ker\ell$, symmetry would force
+$D^p g_j$ to factor through the one-dimensional quotient in every
+argument. It would be a nonzero multiple of $\ell^{\otimes p}$,
+again impossible on a single factor block.
+
+The restrictions use disjoint velocity coordinates, so fixing the
+forms costs at least $|J_0|>2b_0-1$ conditions. This contradicts
+the bound $2b_0-2$ and proves the theorem by Lemma~\ref{lem:transfer}.
+\end{proof}
+
+\subsection{Induction on the number of factors}\label{sub:induction}
+
+At either critical order we have
+\[
+     q\ge\floor{x_*},\qquad q<x_*+1/h,\qquad x_*=\frac{P}{h+d}.
+\]
+Indeed $s\le P-h\floor{x_*}$ because this integer is at least
+$dx_*$. If $h,d\ge3$ and $x_*\ge h$, then $(q+1)(h+1)\le P$,
+since $(1+1/h)(h+1)\le(d-1)x_*$. Thus nondefectivity of the base
+supplies the required independence. In the mixed case $s\ge dq+1$,
+so substituting $b_0\le h-1$ in \eqref{eq:scalar} gives the sufficient
+lower bounds
+\[
+ \begin{array}{c|ccc}
+  d & d\ge5 & 4 & 3\\ \hline
+  \text{lower bound on }q & h & 3h/2 & 3h .
+ \end{array}
+\]
+Orders already covered by Section~\ref{sub:quotient} need no test.
+
+For the ratio bounds in Theorem~\ref{thm:main}, let $d$ be largest,
+$a$ smallest and $u$ the largest remaining dimension. For $t\ge4$
+and $d\le La$,
+\begin{equation}\label{eq:growth}
+ \frac{x_*}{h}=\frac{P}{h(h+d)}
+ \ge\frac{u a^{t-2}}{(t-1)u\cdot tLa}
+ =\frac{a^{t-3}}{Lt(t-1)} .
+\end{equation}
+The right side of \eqref{eq:growth} is at least one for $L=2$,
+$a\ge25$, or for $a\ge1000(L+2)^2$, and increases with $t$ in
+both ranges.
+Removing the largest factor preserves the hypotheses. Thus
+Theorem~\ref{thm:scalar} proves the induction from the triple cases
+of Section~\ref{sec:triples} and the one cyclic case below.
+
+For the conditions on the three largest dimensions $a\le b\le d$,
+we start with that triple and attach the remaining dimensions in
+decreasing order. If $d'$ is the dimension being attached to reach
+$t$ factors, then $d\le2b$ and
+\[
+ \frac{P}{h(h+d')}\ge\frac{abd\,3^{t-4}}{t(t-1)d^2}
+            \ge\frac{a\,3^{t-4}}{2t(t-1)}\ge3.
+\]
+The last bound holds at $t=4$ and increases thereafter, so
+$q\ge3h$ suffices for every $d'\ge3$. In particular the lower bound
+on the third largest dimension need not hold for the smaller ones.
+
+For equal dimensions $a\ge3$, the corresponding ratio is
+\begin{equation}\label{eq:equalratio}
+   \frac{x_*}{h}=
+        \frac{a^{t-1}}{(t-1)(a-1)(t(a-1)+1)} .
+\end{equation}
+The ratio of successive values in \eqref{eq:equalratio} exceeds
+$a(t-1)/(t+1)$ for $t\ge4$.
+At $t=4$, $a^3\ge3(a-1)(4a-3)$ for $a\ge10$, as the difference
+is positive at ten and increasing thereafter. For $5\le a\le9$
+the ratio is at least one at $t=5$ by substitution. For $a=4$ it
+exceeds $3/2$ at $t=6$. At $t=5$ the single critical order is
+$64$ with $q=16$, $b_0=0$, and $17\cdot13\le256$, so equal
+allocation suffices. For $a=3$ the ratio exceeds three at $t=7$.
+The finite cases needed to start these inductions are exhibited
+in Section~\ref{sec:cyclic}. In particular the defective triple
+$(3,3,3)$ is never used as a nondefective base. For $a=2$ the
+result is exactly \cite[Theorem~4.1]{CGG}.
+
+\subsection{Adjoining binary factors}\label{sub:binary}
+
+The estimate for the mixed case above applies when $d\ge3$.
+For binary factors we can instead treat two or three new factors
+together. Its advantage is that at either end of an edge of
+a square or cube we can vary points at a second neighbor.
+
+\begin{proposition}\label{prop:binary}
+If $Y$ is nondefective, $h\ge100$ and $P\ge22h^2$, then adjoining
+$r$ binary factors preserves nondefectivity for every integer $r\ge2$.
+\end{proposition}
+
+\begin{proof}
+First let $r=2$ or $3$. We specialize the new factors to the
+coordinate vertices of the binary $r$-cube. In the summand indexed
+by a vertex with $u$ points, the columns are its $u$ full tangents
+of $Y$ and one simple vector per point at each adjacent vertex.
+Each binary direction changes exactly one coordinate, so these are
+separate columns. With $v$ points at the neighboring vertices the
+count is $u(h+1)+v$. Each such matrix has maximal rank if the $u$
+tangents are independent, since the additional simple points are
+general.
+
+Write $p=2^{r-1}$ and $D_0=h+r+1$. At either critical order
+$s$ for the enlarged product, put $s=2pq+j$, $0\le j<2p$. Then
+\[
+         q\ge\floor{P/D_0}\ge20h,\qquad q<P/D_0+1 .
+\]
+In particular $(q+4)(h+1)\le P$, since $rP/D_0\ge40h$.
+For $j=0$ the equal allocation suffices. Otherwise $0<Z_0=P-qD_0<D_0$.
+Each even vertex receives $q+4$ points. Each odd vertex receives
+$q-4+\delta_i$ points, where the $\delta_i$ differ by at most one,
+lie between zero and two, and sum to $j$. The even vertices have
+excess $\alpha$ and the odd ones shortage $\beta$, with
+\begin{align*}
+ \alpha &=4(h+1)+\sum_{i\text{ adjacent}}(-4+\delta_i)-Z_0,
+                & 2.8h&\le\alpha\le4.04h,\\
+ \beta &=(4-\delta_i)(h+1)-4r+Z_0,
+                & 1.9h&\le\beta\le5.05h .
+\end{align*}
+
+We claim that along each edge from an even vertex $I$ to an odd
+vertex $J$, the first variations evaluated on any fixed nonzero
+relation at $I$ span the cokernel at $J$. In the high relation
+write $u_i\in T_i$ for the tangent components at the points of $I$.
+The binary motion of one of these points towards $J$ gives precisely
+$u_i$ modulo the low image. The simple columns of the high relation
+belong to odd points, which are stationary. No other high relation
+uses the moving point, since even vertices are never adjacent.
+The parameters for different edges are independent.
+
+If the claim fails, there is a nonzero annihilator $F$ at $J$
+killing every $u_i$ of the chosen relation. It also kills every
+center at $I$. At most $\alpha-1$ of the simple coefficients in the
+high relation vanish, since deleting $\alpha$ simple columns leaves
+an independent list. At most $\beta-1$ points of $I$ have zero
+gradient of $F$. Indeed, at any $\beta$ such points one could add
+a ruling two-space at each after the full tangents at $J$, followed
+by the remaining simple points of that block. Just before the last
+two-space the codimension is $r(q+4)-\beta+2>h+1$, so by
+Lemma~\ref{lem:ruling} the resulting list spans $U$.
+
+For $u=q+4$, the forms annihilating the simple points of the high
+block and $T_i\cap\ker F$ at its own points therefore have dimension
+at least
+\[
+                  -\alpha+u-(\beta-1)>\beta .
+\]
+Here each nonzero gradient saves one equation relative to the full
+tangent. We cut this space to dimension $\beta$ by constant equations.
+There is a second odd neighbor $J'$ of $I$. Its points occur as
+simple columns at $I$ and do not occur in the equations at $J$.
+At the points of $J'$ with nonzero simple coefficient we now allow
+unrestricted base motions.
+
+After normalization $\dot F$ has at most $\beta-1$ parameters.
+On the kernel of this variation, differentiating the high relation
+shows that the coefficient-weighted sum of the point velocities is
+annihilated by the cut. The map to its dual therefore has rank at
+most $\beta-1$. A normalized nonzero member $G$ annihilating the
+image is singular at all the moving points, since their velocities
+were unrestricted and their coefficients nonzero. When $\dot F=0$,
+this singularity puts $\dot G$ in the homogeneous normalized cut.
+Fixing both forms thus costs at most $2\beta-2$ conditions.
+At each moving point, differentiation of the last vanishing
+derivatives before the first nonzero Taylor term of $G\circ y$
+imposes at least one condition on its full velocity space.
+There are at least $q-4-\alpha+1>2\beta-2$ such points. This
+contradiction proves the claim. The same excluded pair shows by
+duality that for a fixed nonzero low covector the transposed edge
+maps span the dual of the high kernel.
+
+It remains to combine the edges. Suppose the sum of high dimensions
+is at most the sum of low dimensions. For every subset of high
+vertices its dimension sum is at most that of its low neighbors.
+The square has complete adjacency between parities. In the cube a
+singleton has three neighbors and $4.04h<3(1.9h)$, while two distinct
+even vertices together see all odd vertices. For the opposite total
+inequality the analogous statement for low subsets follows from
+$5.05h<3(2.8h)$.
+
+In the first case, a fixed projective kernel candidate supported
+exactly on a high subset imposes as many independent linear conditions
+on the edge motions as the dimension sum of its neighbors, by the
+claim. The space of candidates has dimension one less than the
+dimension sum of the subset. The incidence therefore cannot dominate
+the motion parameters. There are only finitely many supports, so a
+general first variation is injective. In the second case the transpose
+argument gives surjectivity. Equation~\eqref{eq:variation} proves the
+expected rank at both orders.
+
+Finally $2^r h^2\ge(h+r)^2$ for $r=2,3$ in this range, so the size
+hypotheses persist. Every integer at least two is a sum of twos and
+threes.
+\end{proof}
+
+For part~\ref{part:largest} of Theorem~\ref{thm:main} with $a\ge200$,
+the initial triple satisfies
+\[
+       \frac{P}{h^2}\ge\frac{abd}{(2b+d)^2}\ge\frac a9\ge22
+\]
+because $1\le d/b\le2$. Each further dimension $v\ge3$ attached in
+decreasing order preserves this bound, as $vh^2\ge(h+v-1)^2$ for
+$h\ge v$. Proposition~\ref{prop:binary} now proves the stated extension.
+
+\section{Cyclic orbits and the remaining ordinary points}\label{sec:cyclic}
+
+The opening example suggests a way to reduce the size of a minor
+without losing the last few dimensions. Of the $124$ or $125$ points
+for $(19,19,19)$, we put $120$ in three orbits of length $40$.
+The orbit tangents give $165$ columns in each of $40$ character
+spaces. This leaves $6859-40\cdot165=259$ rows. The four remaining
+points must supply $220$ independent columns there, and a fifth
+point must bring the rank to $259$. The $259$ rows belong to one
+quotient, in which all the ordinary points must be tested together.
+
+\subsection{The character calculation}
+
+We index a basis of factor $i$ by $0,\ldots,a_i-1$. For each factor
+let $W^{(i)}$ be a list of weights modulo $M$ with zeroth entry zero.
+A generator $g$ acts diagonally on that factor with entries
+$\zeta^{W^{(i)}_j}$ for a primitive complex $M$th root $\zeta$, and
+on the tensor product by the product action. The projector $P_b$
+retains the rows $v=(v_1,\ldots,v_t)$ with
+$\sum_i W^{(i)}_{v_i}\equiv b\pmod M$. For any subspace $U_0$,
+\begin{equation}\label{eq:fourier}
+      P_b=\frac1M\sum_{\nu=0}^{M-1}\zeta^{-b\nu}g^\nu,\qquad
+      \sum_{\nu=0}^{M-1}g^\nu U_0=\bigoplus_{b=0}^{M-1}P_bU_0 .
+\end{equation}
+The first equality follows by a geometric sum, the second from it
+and $g^\nu=\sum_b\zeta^{b\nu}P_b$. When $U_0$ is the tangent sum
+of $k$ representatives, the left side is the tangent sum of their
+$kM$ translates, since a change of basis carries tangents to tangents.
+
+For coordinates $l_{ij}$ of a representative with $l_{i0}=1$ and
+all entries nonzero, the radial vector and the replacements of
+factor $i$ by $l_{ij}e_j$ for $j>0$ give a tangent basis. Their
+entries at row $v$ are
+\begin{equation}\label{eq:entries}
+          f_v=\prod_i l_{i,v_i},\qquad
+          f_v\,\mathbf{1}_{\{v_i=j\}}\quad(j>0).
+\end{equation}
+The first representative has all entries one. Its $\nu$th translate
+lies on the factor hyperplane $l_{ij}=l_{i0}$ exactly when
+$\nu W^{(i)}_j=0$ modulo $M$, giving $\gcd(M,W^{(i)}_j)$ such indices.
+For instance the weight $20$ in the first factor of the example gives
+$20$ indices out of $40$. A change of basis carries that hyperplane to
+any prescribed one, and a nonzero minor persists on an open subset
+with any subset of those incidences imposed. This observation concerns
+one hyperplane on the given orbit.
+
+For the orders in \eqref{eq:critical}, the construction has
+$kM\le s_-$ and $s_+-kM$ further ordinary points. In each character
+the rows of \eqref{eq:entries} for the representatives and the ordinary
+points give a matrix $[A_b\ B_b]$. The columns of $A_b$ occur in
+separate summands by \eqref{eq:fourier}. Those of $B_b$ are the
+projections of a single list of columns shared by all the characters.
+Suppose every $A_b$ has $ke$ pivots. Applying the same row operations
+to $B_b$ and deleting the pivot rows leaves $C_b$. For
+$s\in\{s_-,s_+\}$ the resulting rank is
+\begin{equation}\label{eq:residual}
+ Mke+\rank
+ \begin{pmatrix}
+ C_0^{(s)}\\[-2pt] \vdots\\[-2pt] C_{M-1}^{(s)}
+ \end{pmatrix},
+ \qquad
+ C_b^{(s)}=\text{the first $(s-kM)e$ columns of $C_b$}.
+\end{equation}
+To obtain \eqref{eq:residual}, the separate pivot columns clear
+the ordinary columns on all pivot rows. Adding the individual ranks of the $C_b^{(s)}$
+could count the same input more than once.
+
+The projected matrix before elimination has integer entries when the
+$l_{ij}$ are integers. The calculation takes them in $[1,30]$ and
+performs elimination over $\FF_{31}$. Full column rank at $s_-$
+and full row rank at $s_+$ exhibit minors of the full integer
+matrix nonzero modulo $31$, hence nonzero over $\CC$. Only the
+complex identity \eqref{eq:fourier} uses roots of unity. The modular
+calculation needs neither an element of order $M$ nor division by $M$.
+Openness gives the asserted ranks for general points.
+
+\subsection{Finite certificates and their scope}
+
+The orbit table in \texttt{verify.py} specifies $M,k$, all the
+weights, and an integer seed fixing a common coordinate list for
+each format. The formats are precisely those in
+Table~\ref{tab:cyclic}. Each rank is checked on these particular
+coordinates, so no probability estimate is needed.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llr@{}}
+\toprule
+Format & Vector dimensions & Number of formats\\
+\midrule
+$(a,a,a+1)$ & $3\le a\le20$ & 18\\
+$(a,a,a)$ & $4\le a\le21$ or $a\in\{23,24,29\}$ & 21\\
+$(a,a,a,a)$ & $3\le a\le9$ & 7\\
+$(3,\ldots,3)$ & $t=5,6$ & 2\\
+\bottomrule
+\end{tabular}
+\caption{Cyclic certificates at both critical orders, with an integral
+critical quotient counted once.}\label{tab:cyclic}
+\end{table}
+
+These $48$ formats give $95$ distinct critical orders and $974$
+character spaces. The largest character has $525$ rows and the
+maximum number of orbit columns per character is $510$. The common
+residual matrix has at most $419$ rows and $425$ columns.
+Together with Section~\ref{sub:allocation} and the case $a=2$ of
+\eqref{eq:large}, this accounts for every adjacent triple. It also
+supplies all the initial ranks used in Section~\ref{sub:induction}
+apart from the classical binary theorem and the exceptional triple.
+
+For clarity, the arithmetic in the verifier packs matrix entries in
+base $2^{20}$. A pivot update adds at most $30^2$ to each digit,
+and a row undergoes at most $1100$ updates before reduction. Thus
+$30+1100\cdot900<2^{20}$ prevents carries. Processed digits are
+discarded. Since $2^5\equiv1\pmod{31}$, adding the two ten-bit parts
+of a digit gives at most $2046$ and two further folds at five bits
+give bounds $94$ and $33$. On $[0,33]$ bit five after adding one
+indicates whether to subtract $31$. Multiplication by a pivot inverse
+then gives at most $900$ and two five-bit folds suffice again.
+Masks isolate the digits throughout.
+
+The program also checks $30$ small ordinary tangent ranks, recomputing
+them by scalar elimination with unscaled coordinate replacements.
+These include the starting ranks used below. A modular rank supplies
+only a lower bound over $\CC$ for a specialization of the original
+matrix. The upper bounds for defects come from geometry.
+The exhaustive integer checks of Section~\ref{sub:allocation} verify
+hypotheses of Theorem~\ref{thm:matrix}. Further examples of the
+analytic bounds and checks of the square and cube adjacencies are
+consistency tests. The arguments for general points, the estimates in
+unbounded ranges and the conic degeneration below are mathematical
+proofs independent of those consistency tests.
+
+\section{Three slices with square matrices}\label{sec:squares}
+
+When one factor has dimension three, the tangent capacity
+\eqref{eq:capacity} on a matrix base with that factor is too small
+even at width two. For square slices there is a direct induction.
+Increasing the matrix size by two and the number of points by three
+leaves a pair of narrow borders. The interaction between them can
+be read from three equations.
+
+\subsection{The obstruction for odd size}
+
+For odd $b\ge3$, put $s_0=(3b-3)/2$ and $s_1=s_0+1$.
+We shall prove independence at $s_0$ and codimension one at $s_1$
+(recovering Strassen's hypersurface result \cite[Theorem~4.6]{Strassen}
+together with lower-order independence in one induction).
+The upper bound at $s_1$ is the classical obstruction of Strassen
+\cite{Strassen}. For slices $A,B,C$ the matrix
+\begin{equation}\label{eq:strassen}
+             \begin{pmatrix}
+                0&A&B\\ -A&0&C\\ -B&-C&0
+             \end{pmatrix}
+\end{equation}
+has rank at most two on a product tensor, since it is then a
+skew-symmetric scalar matrix of size three tensored with a rank-one
+matrix. On the secant cone of order $s_1$ it has rank at most
+$2s_1=3b-1$, also on the closure. But it can be invertible. For
+$A$ the identity, $B$ diagonal with distinct entries and $C$ a cyclic
+shift, elimination gives the invertible weighted shift $CB-BC$.
+Thus this secant cannot fill.
+
+\subsection{The two borders}
+
+We treat the even squares in the same induction. For even $b\ge6$
+let $s_0=3b/2-1$, $s_1=3b/2$. These are the two critical orders,
+with expected codimensions $b/2+1$ and zero. For odd $b$ the expected
+codimension at $s_0$ is $(3b+3)/2$. The ordinary calculations of
+Section~\ref{sec:cyclic} give ranks $21,26$ for $b=3$ and $104,108$
+for $b=6$ at the respective orders. For $b=3$ the upper bound at
+$s_1$ follows from \eqref{eq:strassen}.
+
+For either old order $s$, the old points embed into the two
+enlarged spaces of dimension $b+2$. The three additional points are
+\[
+                    (e_i,y_i+u_i,z_i+v_i),\qquad 1\le i\le3,
+\]
+where $u_i,v_i$ belong to the new two-spaces and each triple is
+pairwise nonproportional. The $y_i,z_i$ are general old components.
+The restriction to the old tensor product of any trilinear form
+annihilating the enlarged tangent sum annihilates the old tangents.
+To bound the dimension of this annihilator it remains to bound the
+kernel of restriction. The old rank and the kernel bound are open
+conditions on the parameters, so they can be checked separately.
+
+In this kernel the old rectangle vanishes. Let $\alpha_i,\beta_i$
+be nonzero forms on the two new spaces vanishing at $u_i,v_i$,
+respectively. Differentiation in the old directions at new point $i$
+forces slice $i$ to have the form
+\[
+           f_i(y)\beta_i(v)+\alpha_i(u)g_i(z)+K_i(u,v).
+\]
+At an old point $(x,y,z)$ the remaining conditions are
+\begin{equation}\label{eq:border}
+          \sum_i x_i f_i(y)\beta_i=0,\qquad
+          \sum_i x_i g_i(z)\alpha_i=0 .
+\end{equation}
+For linear forms $\eta_i,\theta_i$ with
+$\eta_i(u_i)=\theta_i(v_i)=1$, the new directions at point $i$
+give, for some scalar $t_i$,
+\[
+ K_i(u,v)=-f_i(y_i)\eta_i(u)\beta_i(v)
+          -g_i(z_i)\alpha_i(u)\theta_i(v)+t_i\alpha_i(u)\beta_i(v).
+\]
+The first-factor derivatives require slice $i$ to vanish also at
+the two other new points $j\ne i$. Each determines $t_i$. Equating
+the determinations says that the two values of
+\[
+ \frac{f_i(y_j)-\eta_i(u_j)f_i(y_i)}{\alpha_i(u_j)}
+ +\frac{g_i(z_j)-\theta_i(v_j)g_i(z_i)}{\beta_i(v_j)}
+\]
+are equal. In the difference of the first fractions the coefficients
+of the three $f_i(y_j)$, including the term at $j=i$, annihilate the
+triple of $u$'s. Indeed applying $\alpha_i$ and $\eta_i$ to their
+linear combination gives zero, and these forms are a basis.
+The coefficients are thus a nonzero multiple of the unique relation
+on this triple. The second fractions have the analogous property for
+the $v$'s. Consequently the last three equations are
+\begin{equation}\label{eq:couple}
+                   p_i f_i(Y_0)+q_i g_i(Z_0)=0\qquad(1\le i\le3),
+\end{equation}
+where $p_i,q_i$ are nonzero and fixed by the new two-space data.
+The \emph{same} $Y_0,Z_0$ occur in all three rows. They are the
+relation-weighted sums of the old components of the new points and
+are independently general.
+
+To compute the ranks, write $\ell=3b-2s$. For odd $b$ it is three
+or one, and for even $b$ it is two or zero. On the first border we
+reserve $\ell$ old coordinates with one point each. The other
+$b-\ell$ coordinates occur in pairs with three points per pair,
+whose second vectors are the two coordinate vectors and their sum.
+The count $\ell+3(b-\ell)/2$ equals $s$. On a pair the six unknowns
+are determined by \eqref{eq:border}. Indeed first vectors with supports
+$\{1,2\},\{2,3\},\{3,1\}$ in that order kill all six unknowns by
+pairwise independence of the $\beta_i$. The same rank holds for
+general first vectors. A reserved coordinate leaves one line, spanned
+by $(\kappa_i/x_i)_i$ where $\sum_i\kappa_i\beta_i=0$ is a nonzero
+relation. Coordinatewise inversion shows this is a general line.
+
+The second border has the same dimension $\ell$. Its third vectors
+can be assigned independently using the same list of first vectors.
+In \eqref{eq:couple} each reserved coordinate contributes its line
+up to a nonzero scalar from $Y_0$ or $Z_0$ and a fixed invertible
+diagonal rescaling. For $\ell=3$ the first border alone supplies
+three independent lines. For $\ell=1,2$ the two reservations can
+use disjoint sets of point indices, so the resulting $2\ell$ lines
+are independently general. All pair determinants and line conditions
+hold together by openness in the first vectors. For $\ell=0$ neither
+border has a free variable. This proves the kernel bound
+\[
+                         2\ell-\min(3,2\ell).
+\]
+
+For odd sizes this bound is three at $s_0$ and zero at $s_1$.
+The expected codimension at $s_0$ increases by three in the step,
+while the codimension at $s_1$ stays at most one and hence is exactly
+one by \eqref{eq:strassen}. One more general product point fills,
+since the products span the ambient space. For even sizes the
+bounds are one and zero. The codimension at the lower order increases by one
+and filling persists at the upper order. This proves all the square
+cases, with $b=4$ supplied by Table~\ref{tab:exceptions}.
+
+\section{Three slices with one or two extra columns}\label{sec:pairs}
+
+We prove nondefectivity of $(3,b,b+1)$ and $(3,b,b+2)$ for all
+$b\ge3$. As noted in the introduction, earlier public Lean~4 proofs
+determine the filling orders in both families
+\cite{LTS13485,LTS110046}, which together with
+\cite[Proposition~3.11(i)]{AOP} also yields the lower order when $b$ is
+even. The direct conic degeneration below establishes independence and
+filling uniformly in both parities, including the odd-$b$ lower orders,
+without invoking those formalizations. In the $(3,b,b+2)$ case the
+critical orders involve up to two
+points more than a natural grouping of the middle coordinates into
+pairs would suggest. It is helpful to replace the last vectors by
+their relations. In this description a point outside the grouping
+has one coefficient on each pair, and a conic through six first
+vectors controls the interaction between two pairs.
+
+\subsection{The relations of the last vectors}
+
+Let $\dim A=3$, $\dim B=b$, $\dim D=d$, and let $y_i=x_i\otimes u_i$
+in $U=A\otimes B$. For $d\le s\le3b$ the general last vectors $z_i$
+span $D$. The rows of an $(s-d)\times s$ matrix may be chosen as a
+basis of their relations. Write $r_i\in V$ for its columns, where
+$\dim V=s-d$. This matrix can be general, since its row space can
+be any general $(s-d)$-plane and we may vary its row basis.
+
+With $X,W,T_i$ as in Section~\ref{sub:quotient}, put
+$K_i=(X+T_i)^\perp\subset W^*$. Consider
+\begin{equation}\label{eq:psi}
+ \Psi:\bigoplus_i K_i\longrightarrow W^*\otimes V,\qquad
+                (F_i)_i\longmapsto\sum_i F_i\otimes r_i .
+\end{equation}
+The codimension of the original tangent sum is $\dim\ker\Psi$.
+Indeed an annihilator is a map $D\to W^*$ whose values $F_i$ at
+$z_i$ lie in $K_i$, and those values extend uniquely precisely when
+they respect all the relations on the $z_i$. In particular injectivity
+implies filling. If $\dim X=s$ and $\dim K_i=3b-s-(b+1)$ for every
+$i$, surjectivity implies independence, since then
+\[
+ \dim\ker\Psi=s(3b-s-b-1)-(3b-s)(s-d)=3bd-s(b+d+1).
+\]
+For specializations one may regard $F_i\in U^*$ as unrestricted
+unknowns and include $F_i(X+T_i)=0$ among the linear equations.
+The kernel dimension of this entire system is upper semicontinuous.
+Thus even a special list of $r_i$ whose relations might force a
+zero last vector gives a valid upper bound for the general kernel.
+
+\subsection{Three points on each pair}
+
+Write $b=2g$ or $2g+1$ and split $B$ into $g$ two-spaces $B_j$,
+together with a one-space $B_0$ in the odd case. We put three points
+on each pair $B_j$, with independent first vectors and three distinct
+second vectors in $\PP(B_j)$. In the odd case there is one further
+point on $B_0$ with first vector $x_0$. We call these the original
+points. Up to two additional points, called stars, have general first
+and second vectors. The original centers are independent, and the
+additional centers remain independent up to capacity.
+
+Before a star is imposed, the forms through the original centers split
+as $\bigoplus_j H_j$. In a pair $j$ let $\xi_1,\xi_2,\xi_3$ be its
+first vectors and $\beta_p\in B_j^*$ nonzero forms vanishing at the
+respective second vectors. Then
+\[
+              H_j=\left\{\sum_{p=1}^3 f_p\,\xi_p^*\otimes\beta_p:
+                                      f_p\in\CC\right\}.
+\]
+For a singleton, fixing a basis of $B_0$ identifies $H_0$ with
+$x_0^\perp$. At a point on its own pair the tangent conditions
+annihilate all three coefficients. The row condition kills its own
+coefficient and the column condition kills the other two. The
+singleton point likewise has zero component on its own block.
+
+For a point with first vector $x$ outside pair $j$, the condition
+$F(x,B_j)=0$ leaves the line generated by
+\begin{equation}\label{eq:line}
+ L_j(x)=\sum_{p=1}^3\frac{\kappa_p}{x_p}\,\xi_p^*\otimes\beta_p,
+       \qquad x_p=\xi_p^*(x),\qquad \sum_{p=1}^3\kappa_p\beta_p=0 ,
+\end{equation}
+where the relation is fixed and nonzero. All $\kappa_p$ are nonzero,
+and the coordinates $x_p$ are nonzero for general outside points.
+On a foreign singleton the line is $x_0^\perp\cap x^\perp$, with
+generator denoted by $L_0(x)$. A star has a line on every block,
+followed by the condition $F_*(A,u_*)=0$ of at most two additional
+equations, since $F_*(x_*,B)=0$ already. Each $F_i$ also has to
+vanish at every star other than itself.
+
+Before these additional conditions, \eqref{eq:psi} separates by
+blocks, with columns on pair $j$ given by
+\begin{equation}\label{eq:paircolumns}
+                        L_j(x_i)\otimes r_i
+                            \qquad(i\text{ outside pair }j).
+\end{equation}
+For general data each such matrix has maximal rank. In fact
+\eqref{eq:line} maps first vectors dominantly to $\PP(H_j)$ by
+coordinatewise inversion. Grouping the outside indices in threes
+and giving each triple a coordinate vector of $V$ proves the rank
+up to capacity, allowing a final incomplete triple. On the singleton
+the same proof works in twos, by projection from $x_0$. If $V=0$
+spanning is automatic. The separate open conditions hold simultaneously.
+With only original points each $K_i$ has dimension $g-1$ in the even
+case and $g$ in the odd case by counting the foreign blocks. With
+stars, the conditions at a star use the same coefficients across
+all blocks of an individual $F_i$.
+
+\subsection{Orders settled by the individual blocks}
+
+For $d=b+1$ the critical quotient is $3b/2$. If $b=2g$, the $3g$
+original points give $3(g-1)=3\dim V$ columns on each pair. The
+dimensions of the $K_i$ have the required value $g-1$, proving both
+ranks at once. For $b=2g+1$, the lower order $s=3g+1$ also uses
+only the original points. Here $\dim V=g-1$. Each pair receives
+$3g-2$ columns, and the singleton receives $3g$, so every block
+spans. The dimensions of the $K_i$ are $g$ as required. At the
+upper order $s=3g+2$ we add one star. Now $\dim V=g$, and each
+pair receives $3g-1$ independent columns. A relation is supported
+on the singleton alone. For an original point on a pair, vanishing
+at the star kills its remaining singleton line. For the star itself
+the condition $F_*(A,u_*)=0$ does the same, since its singleton
+coordinate is nonzero. This proves injection.
+
+For $d=b+2$ the quotient is
+\[
+                       \frac{3b}{2}+\frac{3b}{4b+6}.
+\]
+At $b=3$, \eqref{eq:large} suffices. For $b=2g\ge4$ the lower
+order $3g$ uses only original points, with $\dim V=g-2$. The blocks
+span and $\dim K_i=g-1$. For $b=2g+1\ge5$ the upper order $3g+3$
+adds two stars to the original points. Here $\dim V=g$, with $3g$
+columns on each pair. Their independence again confines a relation
+to the singleton, where vanishing at a star for the original points
+and the tangent condition for each star eliminate all remaining
+components. The two remaining orders each involve just one star. In these
+cases an individual block has a kernel, so we must use the equations
+at that star across several blocks.
+
+\subsection{Six first vectors on a conic}\label{sub:conic}
+
+For distinct pairs $q,j$, write $x_{qi}$, $1\le i\le3$, for the
+first vectors of pair $q$. Let $B_{qj}$ be the three-by-three matrix
+with columns $L_j(x_{qi})$ in the displayed basis of $H_j$.
+The matrices are generally invertible. We will make selected ones
+singular in a limit so that the leading terms of their inverses
+isolate just a few interactions.
+
+After clearing denominators the coordinates in \eqref{eq:line} are
+proportional, up to a fixed invertible diagonal, to
+$(x_2x_3,x_1x_3,x_1x_2)$. These monomials span the quadrics through
+the three coordinate points. Thus, where the denominators are nonzero,
+$\det B_{qj}$ vanishes precisely when the six first points of $j,q$
+lie on a conic. At six general points on a smooth conic the matrix
+has rank two, any two columns are independent, and a transverse
+motion of one point gives a simple zero. Indeed five points determine
+the smooth conic, and the sixth evaluation vanishes simply across it.
+The determinant of the six evaluations on all quadrics reduces to
+the determinant of mixed monomials times a unit after elimination
+of the squares at the first triple. This proves simplicity for both
+orders $q,j$ and $j,q$.
+
+We need configurations where the designated unordered pairs of triples
+form a matching, possibly together with one disjoint path on three
+triples. For a matching each edge uses six general points on its own
+general smooth conic. For a path with center $c$ and endpoints $a,b'$,
+two distinct general conics through the central triple carry three
+further general points each. The six outer points can avoid lying on
+a conic, since the conic through three points on the first and two on
+the second differs from the second, and the sixth point can avoid it.
+All other unwanted incidences, including zero coordinates in foreign
+bases, are avoided by general choices. A general one-parameter motion
+with parameter $\epsilon$ makes all designated determinants vanish
+simply at $\epsilon=0$, since only finitely many nonzero derivatives
+are required.
+
+For a designated edge the inverse $B_{qj}^{-1}$ has a simple pole.
+By the adjugate formula its residue has rank one with image the
+kernel line of the limiting matrix, generated by a vector $v_{qj}$
+with all coordinates nonzero. Applied to $L_j(x)$ for a further
+general first vector $x$, the residue is nonzero by dominance in
+\eqref{eq:line}. With $u_{*j}$ the component of the star on $B_j$,
+the vector
+\begin{equation}\label{eq:plane}
+          P_{qj}=\bigl((v_{qj})_i L_j(x_{qi})(x_*,u_{*j})\bigr)_{i=1}^3
+\end{equation}
+ranges over the entire plane of triples with sum zero as $u_{*j}$
+varies. The sum vanishes by the kernel identity. For the dimension
+assertion, any two of the three forms $L_j(x_{qi})$, viewed as maps
+$A\to B_j^*$, are surjective with distinct kernels by \eqref{eq:line}.
+If their evaluations were always dependent, adding a vector in the
+kernel of the first to an arbitrary input would put its image under
+the second in every line of $B_j^*$. It would belong to the second
+kernel as well, a contradiction. The evaluations at general $x_*$
+therefore have rank two.
+
+In both applications we eliminate using the invertible matrices
+away from $\epsilon=0$. If a minor is nonzero in the limit after
+multiplying some rows by $\epsilon$, the corresponding minor is
+nonzero for general data.
+
+\subsection{Even size, upper order for two extra columns}
+
+Let $b=2g$, $d=2g+2$ and $s=3g+1$, with $g\ge2$.
+The space $V$ has dimension $g-1$. We choose generators
+$e_1,\ldots,e_g$ with sole relation $\sum_q e_q=0$, and labels
+\[
+                    r_{qi}=e_q,\qquad r_*=\sum_q t_qe_q .
+\]
+For fixed $j$, the $e_q$ with $q\ne j$ form a basis. In a relation
+on \eqref{eq:paircolumns}, the coefficient $a_j$ of the star on
+pair $j$ therefore determines the column of three coefficients from
+each $q\ne j$ as
+\begin{equation}\label{eq:even}
+                 -(t_q-t_j)a_j B_{qj}^{-1}L_j(x_*).
+\end{equation}
+For the three original points in each $q$, vanishing at the star
+now gives a matrix with $g$ columns, indexed by the $a_j$.
+The entries of column $j$ in row group $q\ne j$ are the coefficients
+in \eqref{eq:even} with $a_j$ omitted, multiplied componentwise by
+$L_j(x_{qi})(x_*,u_{*j})$. On a designated edge its residue is a
+nonzero scalar multiple of $(t_q-t_j)P_{qj}$, where the scalar is
+independent of $u_{*j}$. The other blocks have zero residue.
+
+When $g$ is even, a perfect matching with $t_q\ne t_j$ on each edge
+gives nonzero residue columns supported in distinct row groups.
+When $g$ is odd, $g\ge3$, we use a matching and one path on three
+triples as in Section~\ref{sub:conic}, with $t_a=t_{b'}\ne t_c$
+and distinct values on each matched edge. The two outer columns
+give independent residues in row group $c$ by \eqref{eq:plane} and
+the independent choices of $u_{*a},u_{*b'}$. The central column has
+nonzero residue in the outer row groups. The residue matrix again has
+full column rank. All $a_j$ must vanish, and \eqref{eq:even} then
+kills every remaining coefficient. This proves injection without
+needing the other derivative conditions at the star.
+
+\subsection{Odd size, lower order for two extra columns}
+
+Now $b=2g+1$, $d=2g+3$ and $s=3g+2$. The expected codimension is
+\[
+                  3(2g+1)(2g+3)-(3g+2)(4g+5)=g-1.
+\]
+For $g=2$ the ordinary rank $104$ in format $(3,5,7)$ at order
+eight suffices. For $g\ge3$ we again use the generators $e_q$ of
+the $(g-1)$-space $V$, this time with
+\[
+           r_{qi}=e_q,\qquad r_0=\sum_q t_qe_q,\qquad
+           r_*=\sum_q z_qe_q,
+\]
+where the $t_q,z_q$ are scalars. On pair $j$ the singleton point
+and the star have free coefficients $a_j,b_j$, respectively. As
+before, in a relation the three coefficients from $q\ne j$ are
+\begin{equation}\label{eq:odd}
+ \begin{aligned}
+ C_{qj}={}&-(t_q-t_j)a_j B_{qj}^{-1}L_j(x_0)\\
+           &-(z_q-z_j)b_j B_{qj}^{-1}L_j(x_*).
+ \end{aligned}
+\end{equation}
+Let
+\[
+              H_{qi}=\sum_{j\ne q}(C_{qj})_i L_j(x_{qi})(x_*,u_{*j})
+\]
+be the evaluation of the pair components at the star. Scaling its
+second vector gives $u_{*0}=1$. For every original point $qi$ let
+$D_{qi}\in x_0^\perp\cap x_{qi}^\perp$ be normalized by
+$D_{qi}(x_*)=1$. Vanishing at the star forces its singleton component
+to be $-H_{qi}D_{qi}$. The singleton point itself has zero component
+there. The star has singleton component $cD_*$ for a fixed generator
+$D_*$ of $x_0^\perp\cap x_*^\perp$. Thus the $2g+1$ scalars
+$(a_j,b_j,c)$ determine the relation.
+
+For $x'$ with $D_*(x')=1$ write $d_{qi}=D_{qi}(x')$.
+Within each triple these numbers are pairwise distinct for general
+choices, including on the designated conics. Indeed the points are
+distinct under projection from a general $x_0$, and evaluation at
+$x_*,x'$ gives coordinates on $x_0^\perp$. Every relation then satisfies
+\begin{equation}\label{eq:rows}
+ \begin{aligned}
+     \sum_q e_q\sum_i d_{qi}H_{qi}-c r_*&=0 &&\text{in }V,\\
+     \sum_j a_j L_j(x_0)(x_*,u_{*j})&=0,\\
+     \sum_j b_j L_j(x_*)(\cdot,u_{*j})+cD_*&=0 &&\text{in }x_*^\perp .
+ \end{aligned}
+\end{equation}
+The first line evaluates the singleton part of \eqref{eq:psi} at
+$x'$. The second imposes vanishing of the singleton point's form at
+the star, and the third imposes the remaining derivatives of the star
+itself. Independence of these $g+2$ scalar equations suffices, since
+it gives the kernel bound $2g+1-(g+2)=g-1$.
+
+A matching on the $g$ triples leaves one unmatched if $g$ is odd.
+Multiplying just the first line of \eqref{eq:rows} by $\epsilon$
+and passing to the limit, the contribution for each matched $j$
+with partner $q$ becomes
+\begin{equation}\label{eq:residue}
+        e_q\bigl(\lambda_j(t_q-t_j)a_j+\mu_j(z_q-z_j)b_j\bigr),
+                              \qquad \lambda_j\mu_j\ne0 .
+\end{equation}
+In fact the residues in \eqref{eq:odd} have the same image line.
+After evaluation each is weighted by
+$\sum_i d_{qi}(P_{qj})_i$, nonzero for general choices by
+\eqref{eq:plane} since the $d_{qi}$ are not constant in $i$.
+All other contributions to the first line disappear in the limit.
+In the two unscaled lines the coefficients of $a_j$ and the
+evaluations at $x_0$ of the coefficients of $b_j$ are nonzero for
+general choices by \eqref{eq:line}. For fixed general $x_*,x_0$,
+these conditions on $u_{*j}$ each exclude a proper subspace and can
+hold simultaneously.
+
+With $t_q\ne t_j$ on each matched edge, the first line has limiting
+rank $g-1$ by \eqref{eq:residue}, since any $g-1$ of the $e_q$
+span. On its kernel, $c$ alone supplies the $D_*$ direction in
+the last line. Modulo this direction that line is tested by evaluation
+at $x_0$. For odd $g$, the two coordinates of the unmatched pair
+independently supply the second line and this last scalar. For even
+$g\ge4$, the $z$'s can be equal on one matched edge and distinct on
+another. On the first edge $b_j$ alone is free in the limiting kernel
+and supplies the last scalar. On the second, an arbitrary $a_j\ne0$
+can be accompanied by a $b_j$ making \eqref{eq:residue} zero, and
+so supplies the second line. The three remaining scalar rows thus
+have rank three on the limiting kernel. The minor argument of
+Section~\ref{sub:conic} proves the desired bound away from the limit.
+This finishes the two nonsquare families and the proof of
+Theorem~\ref{thm:main}.
+
+\section{The boundary of the argument}\label{sec:boundary}
+
+The full unequal-dimension classification in Question~6.6 of
+\cite{AOP} remains open. To see a specific limitation, consider
+the infinite family
+\[
+              (3,2g,3g),\qquad g\ge10,\qquad
+              \frac{N}{e}=\frac{18g^2}{5g+1}
+                     =\frac{18g}{5}-\frac{18g}{25g+5}.
+\]
+Both rounded orders satisfy $3g<s<4g-1$. With the largest factor
+distinguished, $P=6g$, $h=2g+1$ and $c=4g-1$, so these are interior
+balanced orders outside Table~\ref{tab:exceptions}.
+
+Distinguishing either large factor gives a matrix base with smaller
+dimension three and $w>h$. The first width in \eqref{eq:single}
+would require $k_2\le p_2=2$, whereas $k_2\ge3$. Distinguishing the
+three-space instead gives $h=5g-2$ and $\rho=1$ since $s<h$.
+The scalar criterion also fails in every orientation. It would
+require at least two independent affine tangents to a matrix variety,
+and the tangents at $x_1\otimes y_1,x_2\otimes y_2$ both contain
+$x_1\otimes y_2$ and $x_2\otimes y_1$.
+
+The reduction \eqref{eq:psi} is still exact. Its difficulty here is
+visible in a count on a single pair. After placing three original
+points on each of $g$ pairs, the number of stars and the dimension
+of $V$ are both
+\[
+                   m=s-3g=\frac{3g}{5}-\frac{18g}{25g+5}+\delta,
+                   \qquad |\delta|<1 .
+\]
+Now $m<g-1$, so the $g-1$ foreign group vectors used as a basis in
+\eqref{eq:odd} have at least $g-1-m$ relations. Even before imposing
+the star conditions each pair has $s-3$ columns in $3m$ rows, hence
+a kernel of dimension at least $3g-3-2m$. For each original point
+there are $m$ evaluations at the stars, each summing contributions
+from different pairs. Thus the number of such conditions per point
+grows linearly with $g$. The single-star residue calculation does
+not determine their joint rank.
+
+Failure of these sufficient tests provides no upper bound on the
+generic rank of the tangent sum. In particular, the argument leaves
+this family undecided and gives no evidence of a new defective
+format.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{AOP}
+H.~Abo, G.~Ottaviani, and C.~Peterson,
+\href{https://doi.org/10.1090/S0002-9947-08-04725-9}{\emph{Induction for secant varieties of Segre varieties}},
+Trans. Amer. Math. Soc. \textbf{361} (2009), no.~2, 767--792.
+\href{https://arxiv.org/abs/math/0607191}{arXiv:math/0607191}.
+
+\bibitem{AH11}
+T.~Aladpoosh and H.~Haghighi,
+\href{https://doi.org/10.1016/j.jpaa.2010.07.009}{\emph{On the dimension of higher secant varieties of Segre varieties $\PP^n\times\cdots\times\PP^n$}},
+J. Pure Appl. Algebra \textbf{215} (2011), no.~5, 1040--1052.
+
+\bibitem{BC}
+A.~Taveira Blomenhofer and A.~Casarotti,
+\emph{Nondefectivity of invariant secant varieties},
+\href{https://arxiv.org/abs/2312.12335v2}{arXiv:2312.12335v2} (2024).
+
+\bibitem{CGG}
+M.~V.~Catalisano, A.~V.~Geramita, and A.~Gimigliano,
+\href{https://doi.org/10.1090/S1056-3911-10-00537-0}{\emph{Secant varieties of
+$\PP^1\times\cdots\times\PP^1$ ($n$-times) are not defective for $n\ge5$}},
+J. Algebraic Geom. \textbf{20} (2011), no.~2, 295--327.
+
+\bibitem{COV14}
+L.~Chiantini, G.~Ottaviani, and N.~Vannieuwenhoven,
+\href{https://doi.org/10.1137/140961389}{\emph{An algorithm for generic and
+low-rank specific identifiability of complex tensors}},
+SIAM J. Matrix Anal. Appl. \textbf{35} (2014), no.~4, 1265--1287.
+
+\bibitem{COV17}
+L.~Chiantini, G.~Ottaviani, and N.~Vannieuwenhoven,
+\href{https://doi.org/10.1137/16M1090132}{\emph{Effective criteria for
+specific identifiability of tensors and forms}},
+SIAM J. Matrix Anal. Appl. \textbf{38} (2017), no.~2, 656--681.
+
+\bibitem{Friedland12}
+S.~Friedland,
+\href{https://doi.org/10.1016/j.laa.2012.01.031}{\emph{On the generic and typical ranks of $3$-tensors}},
+Linear Algebra Appl. \textbf{436} (2012), no.~3, 478--497.
+\href{https://arxiv.org/abs/0805.3777}{arXiv:0805.3777}.
+
+\bibitem{Gesmundo13}
+F.~Gesmundo,
+\href{https://doi.org/10.1007/s11565-013-0175-y}{\emph{An asymptotic bound for secant varieties of Segre varieties}},
+Ann. Univ. Ferrara Sez.~VII Sci. Mat. \textbf{59} (2013), no.~2, 285--302.
+\href{https://arxiv.org/abs/1209.1732}{arXiv:1209.1732}.
+
+\bibitem{Lickteig}
+T.~Lickteig,
+\href{https://doi.org/10.1016/0024-3795(85)90070-9}{\emph{Typical tensorial rank}},
+Linear Algebra Appl. \textbf{69} (1985), 95--120.
+
+\bibitem{LTS13485}
+mattdorman,
+\emph{Generic complex rank for $(3,b,b+1)$ tensors},
+public Lean~4 contribution (theorem \path{generic_rank_three_consecutive},
+PR~\#13485, November~28, 2026), archived at
+\href{https://lefttosolve.com/api/problems/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H3.R1.H1.R1.H1}{Left to Solve}.
+
+\bibitem{LTS110046}
+mattdorman,
+\emph{Generic complex rank for $(3,b,b+2)$ tensors},
+public Lean~4 contribution (theorem \path{generic_rank_all},
+PR~\#110046, December~10, 2026), archived at
+\href{https://lefttosolve.com/api/problems/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.H1}{Left to Solve}.
+
+\bibitem{PW354}
+Q.~Peng and P.~Wu,
+\href{https://doi.org/10.5281/zenodo.25790025}{\emph{The critical length of multipartite complex separable states}},
+preprint, Zenodo (December~30, 2026); version~1.1.0 at
+\href{https://github.com/zxcipo753/chen-dokovic-conjecture-7-multipartite-separable-length/releases/tag/v1.1.0}{GitHub v1.1.0}.
+
+\bibitem{Strassen}
+V.~Strassen,
+\href{https://doi.org/10.1016/0024-3795(83)80041-X}{\emph{Rank and optimal
+computation of generic tensors}},
+Linear Algebra Appl. \textbf{52--53} (1983), 645--685.
+
+\end{thebibliography}
+\end{document}

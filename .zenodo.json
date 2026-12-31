@@ -1,0 +1,20 @@
+{
+  "title": "Secant Dimensions of Equal-Factor and Bounded-Ratio Complex Segre Varieties",
+  "version": "1.0.0",
+  "publication_date": "2026-12-31",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "We answer Question 6.4 of Abo, Ottaviani and Peterson by determining every secant dimension for complex Segre products of t copies of projective space of dimension a − 1, for t ≥ 3 and a ≥ 2. In vector dimensions the only defects occur for (3, 3, 3) at order four and (2, 2, 2, 2) at order three. Both defects are one. We also determine all secant dimensions for (a, a, a + 1) and for (3, b, d) with 3 ≤ b ≤ d ≤ b + 2. For any number of factors at least three and any integer L ≥ 2, all orders have the expected dimension if the largest vector dimension is at most L times the smallest and the latter is at least 1000(L + 2)². For L = 2 the threshold drops to 25. The proof moves tangent spaces between summands of one factor and uses singular multilinear forms to detect surviving relations. Cyclic orbits supply exact minors in small dimensions. The unequal-dimension classification in Question 6.6 remains open. For (3, 2g, 3g) with g ≥ 10, the number of extra points coupling different coordinate pairs grows linearly with g."
+}
